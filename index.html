@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuideU | Admin Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--red2:#a90d27;--ink:#252832;--muted:#737987;--bg:#f4f5f7;--line:#e7e8ec;--white:#fff;--green:#21865b;--amber:#c17b16;--blue:#3477b9;--shadow:0 5px 22px rgba(26,30,40,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+#authLoading{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f4f5f7;color:#6b7080;font-size:13px}
+#authLoading img{width:120px;height:auto}
+#authLoading:after{content:"";width:20px;height:20px;border:2px solid #e4e5e8;border-top-color:var(--red);border-radius:50%;animation:auth-spin .8s linear infinite}
+@keyframes auth-spin{to{transform:rotate(360deg)}}
+#login{--u:clamp(1px,min(100vw/1041,100vh/595),1.35px);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*24) 16px calc(var(--u)*70);position:relative;overflow:hidden;background:#efeff1;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
+#login:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .35 0 0 0 0 .38 .12 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#login .login-skyline{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;min-width:760px;height:auto;pointer-events:none}
+#login .login-logo{position:relative;z-index:1;display:block;width:calc(var(--u)*214);max-width:70vw;height:auto;margin:0 auto calc(var(--u)*24)}
+#login .login-card{width:min(calc(var(--u)*368),100%);background:#fcfcfc;border:0;border-radius:calc(var(--u)*12);padding:calc(var(--u)*18) calc(var(--u)*22) calc(var(--u)*16);box-shadow:0 calc(var(--u)*3) calc(var(--u)*16) rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.025);position:relative;z-index:1}
+#login .login-card h1{margin:0;text-align:center;font-size:calc(var(--u)*22);line-height:1.2;font-weight:700;color:#111;letter-spacing:0}
+#login .login-card .sub{margin:calc(var(--u)*4.5) 0 calc(var(--u)*13);text-align:center;font-size:calc(var(--u)*12);line-height:1.4;font-weight:400;color:#7b7b82}
+#login .lf{margin:0 0 calc(var(--u)*13.5)}
+#login .lf label.lf-label{display:block;margin:0 0 calc(var(--u)*3.5);font-size:calc(var(--u)*11.5);font-weight:500;color:#111;line-height:1.3}
+#login .lf-input{position:relative}
+#login .lf-input input{width:100%;height:calc(var(--u)*34);border:1px solid #d9d9dc;border-radius:calc(var(--u)*8);background:#fcfcfc;padding:0 calc(var(--u)*40) 0 calc(var(--u)*40);font-size:calc(var(--u)*11.5);color:#222;outline:none;transition:border-color .15s,box-shadow .15s}
+#login .lf-input input::placeholder{color:#9b9ba1;opacity:1}
+#login .lf-input input:focus{border-color:#e60000;box-shadow:0 0 0 3px rgba(230,0,0,.10)}
+#login .lf-ico{position:absolute;left:calc(var(--u)*13);top:50%;width:calc(var(--u)*16);height:calc(var(--u)*16);margin-top:calc(var(--u)*-8);fill:#777;pointer-events:none}
+#login .lf-eye{position:absolute;right:calc(var(--u)*8);top:50%;width:calc(var(--u)*26);height:calc(var(--u)*26);margin-top:calc(var(--u)*-13);border:0;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:6px}
+#login .lf-eye svg{width:calc(var(--u)*17);height:calc(var(--u)*17);fill:#6c6c6c}
+#login .lf-eye:hover svg{fill:#444}
+#login .lf-row{display:flex;align-items:center;justify-content:space-between;margin:calc(var(--u)*1) 0 calc(var(--u)*14.5)}
+#login .lf-remember{display:inline-flex;align-items:center;gap:calc(var(--u)*8);font-size:calc(var(--u)*11.5);color:#777;cursor:pointer;user-select:none}
+#login .lf-remember input{appearance:none;-webkit-appearance:none;width:calc(var(--u)*15);height:calc(var(--u)*15);margin:0;border:1px solid #bdbdc2;border-radius:3px;background:#fff;cursor:pointer;flex:none}
+#login .lf-remember input:checked{background:#e60000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/80% no-repeat;border-color:#e60000}
+#login .lf-remember input:focus-visible{outline:2px solid rgba(230,0,0,.35);outline-offset:2px}
+#login .lf-forgot{font-size:calc(var(--u)*11.5);font-weight:500;color:#e60000;text-decoration:none}
+#login .lf-forgot:hover{text-decoration:underline}
+#login .lf-btn{width:100%;height:calc(var(--u)*38.5);border:0;border-radius:calc(var(--u)*6);background:linear-gradient(180deg,#f70000 0%,#d90000 100%);color:#fff;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*12);font-size:calc(var(--u)*12.5);font-weight:700;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(200,0,0,.28);transition:filter .15s,transform .05s}
+#login .lf-btn svg{width:calc(var(--u)*18);height:calc(var(--u)*18);fill:#fff}
+#login .lf-btn:hover{filter:brightness(.93)}
+#login .lf-btn:active{transform:translateY(1px)}
+@media(max-width:520px){#login{--u:1.15px;padding-left:12px;padding-right:12px}#login .login-card{width:100%}#login .login-skyline{min-width:620px}}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{height:44px;width:44px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;letter-spacing:-2px}.brand-name{font-weight:800;font-size:22px;letter-spacing:-.6px}.brand-name span{color:var(--red)}
+.login-card h1{font-size:23px;margin:30px 0 6px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 25px}
+.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:700;color:#4a4e58}.field input,.field textarea,.field select,.toolbar input,.toolbar select{border:1px solid #dfe1e6;border-radius:7px;padding:11px 12px;background:#fff;outline:none;color:var(--ink);width:100%}.field input:focus,.field textarea:focus,.field select:focus,.toolbar input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
+.btn{border:0;border-radius:7px;padding:10px 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:var(--red2)}.btn-light{background:#fff;border:1px solid var(--line);color:#454955}.btn-danger{background:#fff0f2;color:#b20e2b;border:1px solid #f3cbd2}.btn-sm{padding:7px 10px;font-size:12px}.wide{width:100%}.demo{margin-top:17px;padding:11px 12px;background:#fff6f7;border:1px solid #f4d6dc;border-radius:7px;font-size:12px;color:#6d3b44;line-height:1.55}
+#app{min-height:100vh}.sidebar{width:246px;background:var(--red);color:#fff;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5;box-shadow:4px 0 20px rgba(80,0,15,.08)}
+.side-brand{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:12px}.side-brand .side-logo{width:76px;height:50px;object-fit:contain;flex:none}.side-brand small{display:block;color:rgba(255,255,255,.82);font-size:9px;font-weight:700;letter-spacing:1.4px}
+.nav-label{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.58);padding:22px 20px 8px;font-weight:800}.nav{padding:0 11px}.nav button{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:rgba(255,255,255,.84);padding:11px 12px;border-radius:7px;text-align:left;font-size:12px;margin:2px 0}.nav button:hover,.nav button.active{background:rgba(255,255,255,.17);color:#fff}.nav .ico{width:18px;text-align:center;font-size:15px}.side-bottom{margin-top:auto;padding:15px 18px;border-top:1px solid rgba(255,255,255,.18);font-size:10px;color:rgba(255,255,255,.68);line-height:1.6}
+.main{margin-left:246px;min-height:100vh}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:3}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.admin{display:flex;align-items:center;gap:10px;font-size:12px}.account-trigger{border:0;background:transparent;color:inherit;padding:5px 8px;border-radius:8px;cursor:pointer;text-align:left}.account-trigger:hover{background:#f6f6f8}.account-trigger:focus-visible{outline:2px solid rgba(200,16,46,.45);outline-offset:2px}.avatar{height:34px;width:34px;border-radius:50%;background:#fde8ec;color:var(--red);display:grid;place-items:center;font-weight:800}
+.content{padding:28px 30px 50px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:23px}.page-head h1{font-size:22px;margin:0 0 6px;letter-spacing:-.5px}.page-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.eyebrow{font-size:10px;color:var(--red);font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:17px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{height:32px;width:32px;border-radius:8px;background:#fff0f2;color:var(--red);display:grid;place-items:center;font-size:16px}.stat strong{display:block;font-size:25px;margin-top:11px;letter-spacing:-.7px}.stat small{font-size:10px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h3{margin:0;font-size:13px}.panel-body{padding:18px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar input{width:230px;padding:9px 11px;font-size:12px}.toolbar select{width:auto;padding:9px 11px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#747987;font-size:10px;text-transform:uppercase;letter-spacing:.6px;background:#fafafb;padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:13px 15px;border-bottom:1px solid #eff0f2;vertical-align:middle}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.table-wrap{overflow-x:auto}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#f1f2f4;color:#5c6270}.pill.green{background:#e8f6ef;color:#21865b}.pill.amber{background:#fff4df;color:#a66b13}.pill.red{background:#fff0f2;color:#b20e2b}
+.actions{display:flex;gap:6px;white-space:nowrap}.link-btn{border:0;background:none;color:var(--red);font-weight:700;font-size:11px;padding:4px}.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.info-box{background:#fafafb;border:1px solid var(--line);border-radius:8px;padding:14px}.info-box b{font-size:12px}.info-box p{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(25,26,32,.48);z-index:20;display:grid;place-items:center;padding:18px}.modal{background:#fff;border-radius:11px;width:min(650px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 70px rgba(0,0,0,.2)}.modal-head{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:16px;margin:0}.modal-body{padding:20px}.modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.field textarea{min-height:80px;resize:vertical}.photo-preview{width:100%;max-height:170px;object-fit:cover;border-radius:7px;border:1px solid var(--line);margin-top:8px}.user-row{display:flex;align-items:center;gap:9px}.mini-avatar{height:30px;width:30px;border-radius:50%;display:grid;place-items:center;background:#fce9ed;color:var(--red);font-size:10px;font-weight:800}
+.toast{position:fixed;right:22px;bottom:22px;max-width:min(620px,calc(100vw - 44px));overflow-wrap:anywhere;line-height:1.5;background:#252832;color:#fff;padding:12px 16px;border-radius:8px;font-size:12px;z-index:50;box-shadow:var(--shadow)}
+@media(max-width:900px){.sidebar{width:68px}.side-brand{padding:16px 14px}.side-brand .brand-name,.side-brand small,.nav-label,.nav button .nav-text,.side-bottom{display:none}.nav{padding:0 9px}.nav button{justify-content:center;padding:13px 5px}.nav .ico{font-size:18px}.main{margin-left:68px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.topbar{padding:0 15px}.content{padding:20px 14px}.page-head{flex-direction:column}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.grid2,.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar{width:100%}.toolbar input{width:100%}.admin .admin-name{display:none}}
+.nav button[data-page="feedback"]{position:relative}.feedback-nav-badge{margin-left:auto;min-width:19px;height:19px;padding:0 6px;border-radius:10px;background:#fff;color:var(--red);font-size:10px;font-weight:800;line-height:19px;text-align:center}.feedback-nav-badge[hidden]{display:none}
+@media(max-width:900px){.nav button[data-page="feedback"]{position:relative}.nav button[data-page="feedback"] .feedback-nav-badge{position:absolute;top:3px;right:2px;margin:0;min-width:17px;height:17px;padding:0 4px;line-height:17px;font-size:9px}}
+.sv-crumb{display:flex;align-items:center;gap:10px;font-size:12px;color:#5c6270;margin:2px 0 20px}.sv-crumb a{color:var(--red);text-decoration:none}.sv-crumb a:hover{text-decoration:underline}.sv-crumb .sep{color:#8a8f9c}
+.sv h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.6px;margin:0 0 8px;color:#111}
+.sv-sub{font-size:13.5px;color:#6b7080;margin:0 0 24px;line-height:1.5}
+.sv-card{background:#fff;border:1px solid #e4e5e8;border-radius:7px}
+.sv-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.sv-stat{background:#fff;border:1px solid #e4e5e8;border-radius:7px;padding:16px 20px}.sv-stat .l{font-size:12px;color:#6b7080}.sv-stat .r{display:flex;align-items:baseline;gap:28px;margin-top:8px}.sv-stat strong{font-size:26px;font-weight:700;color:#111}.sv-stat small{font-size:12px;color:#6b7080}
+.dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.dashboard-stat{background:#fff;border:1px solid #e4e5e8;border-radius:7px;padding:16px 18px}.dashboard-stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#6b7080}.dashboard-stat-icon{width:30px;height:30px;border-radius:7px;background:#fdeaec;color:var(--red);display:grid;place-items:center;font-size:15px}.dashboard-stat strong{display:block;margin-top:10px;font-size:26px;line-height:1.1;font-weight:700;color:#111}.dashboard-stat small{display:block;margin-top:5px;font-size:11px;color:#6b7080}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dashboard-card{overflow:hidden}.dashboard-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #eceef0}.dashboard-card-head h2{margin:0;font-size:14px;font-weight:700;color:#111}.dashboard-card-body{padding:8px 20px}.dashboard-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eceef0}.dashboard-item:last-child{border-bottom:0}.dashboard-item-title{font-size:13px;font-weight:600;color:#111}.dashboard-item-detail{font-size:11.5px;color:#6b7080;margin-top:4px}.dashboard-service-info{min-width:0;flex:1}.dashboard-service-date{flex:none;font-size:10.5px;color:#6b7080;white-space:nowrap}
+.sv-toolbar{display:flex;gap:14px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.sv-search{position:relative;flex:1 1 300px;max-width:480px}.sv-search svg{position:absolute;left:14px;top:50%;margin-top:-10px;width:20px;height:20px;fill:#555;pointer-events:none}.sv-search input{width:100%;height:42px;border:1px solid #dcdde1;border-radius:6px;padding:0 14px 0 44px;background:#fff;font-size:13px;outline:none;color:#111}.sv-search input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
+.sv-select{position:relative}.sv-select svg{position:absolute;left:12px;top:50%;margin-top:-10px;width:20px;height:20px;fill:var(--red);pointer-events:none}.sv-select select{appearance:none;-webkit-appearance:none;height:42px;border:1px solid #dcdde1;border-radius:6px;background:#fff;padding:0 18px 0 40px;font-weight:600;font-size:13px;cursor:pointer;outline:none;color:#111}.sv-select select:focus{border-color:var(--red)}
+.sv-toolbar .feedback-delete-all{margin-left:auto}.sv-select.feedback-status select{text-align:center;text-align-last:center;padding:0 18px}
+.sv-btn{height:40px;padding:0 18px;border-radius:6px;border:1px solid #dcdde1;background:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#111;white-space:nowrap}.sv-btn:hover{background:#f6f6f8}.sv-btn svg{width:18px;height:18px;fill:currentColor}.sv-btn.red{background:var(--red);border-color:var(--red);color:#fff}.sv-btn.red:hover{background:var(--red2)}.sv-btn.addb svg{fill:var(--red)}.sv-btn:disabled{opacity:.45;cursor:not-allowed}.sv-btn:disabled:hover{background:#fff}
+.sv-tw{overflow-x:auto}.sv-table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+.sv-table th{background:#f6f6f8;color:#5c6270;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:14px 22px;border-bottom:1px solid #eceef0}
+.sv-table td{padding:14px 22px;border-bottom:1px solid #eceef0;vertical-align:middle}.sv-table tr:last-child td{border-bottom:0}
+.sv-name{font-weight:600;font-size:14px;color:#111}.sv-desc{font-size:11.5px;color:#6b7080;margin-top:4px;max-width:420px}
+.sv-status{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:600}.sv-status.pub{background:#e6f4ec;color:#1f7a4d}.sv-status.draft{background:#eeeff1;color:#5c6270}.sv-status-toggle{border:0;cursor:pointer;font:inherit}.sv-status-toggle:hover{filter:brightness(.96)}.sv-status-toggle:disabled{opacity:.55;cursor:wait}
+.sv-acts{display:flex;gap:8px}
+.sv-ib{width:32px;height:32px;flex:none;border:1px solid #dcdde1;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;color:#333;padding:0}.sv-ib:hover{background:#f6f6f8}.sv-ib svg{width:17px;height:17px}.sv-ib.del svg{fill:#d40000}
+.sv-pager{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-top:1px solid #eceef0;font-size:12px;color:#6b7080;gap:12px;flex-wrap:wrap}.sv-pager div{display:flex;gap:12px}
+.sv-help{font-size:12px;color:#6b7080;margin:18px 0 0}
+.sv-note-card{background:#fff;border:1px solid #e4e5e8;border-radius:7px;padding:16px 20px;margin-top:18px}.sv-note-card b{font-size:13px;color:#111}.sv-note-card p{font-size:12px;color:#6b7080;line-height:1.5;margin:6px 0 0}
+.sv-form{display:grid;gap:20px;align-items:start}.sv-form.add{grid-template-columns:1fr 1fr}.sv-form.edit{grid-template-columns:392fr 724fr}.sv-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.sv-panel{padding:22px 20px}
+.sv-h{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:16px;font-weight:700;color:#111}.sv-num{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.sv-hint{font-size:12px;color:#6b7080;margin:-4px 0 16px;line-height:1.5}.sv-hint.sv-after{margin:16px 0 0}
+.sv-f{margin-bottom:18px}.sv-f label{display:block;font-size:12.5px;font-weight:600;margin-bottom:8px;color:#111}
+.sv-f input,.sv-f textarea,.sv-f select{width:100%;border:1px solid #dcdde1;border-radius:5px;background:#fff;padding:0 12px;height:40px;font-size:13px;color:#111;outline:none;font-family:inherit}
+.sv-f textarea{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-height:1.5}
+.sv-f select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23444' d='M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E") right 10px center/20px no-repeat}
+.sv-f input:focus,.sv-f textarea:focus,.sv-f select:focus,.sv-req input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
+.sv-msg{display:none;color:#d92d20;font-size:11.5px;margin-top:6px}.sv-f.err input,.sv-f.err textarea,.sv-f.err select{border-color:#d92d20}.sv-f.err .sv-msg{display:block}
+.sv-req{display:flex;gap:10px;align-items:center;margin-bottom:8px}.sv-req input{flex:1;min-width:0;height:36px;border:1px solid #e4e5e8;border-radius:5px;background:#f6f6f8;padding:0 12px;font-size:12.5px;color:#111;outline:none;font-family:inherit}
+.sv-req.bullet:before{content:"•";color:#555;font-size:12px;margin-right:-2px}.sv-req.bullet input{background:transparent;border-color:transparent;padding:0 6px}.sv-req.bullet input:hover{background:#f6f6f8}.sv-req.bullet input:focus{background:#fff}
+.sv-panel>.sv-btn.addb{margin-top:10px}
+.sv-pill-step{display:inline-block;background:#eceef1;color:#5c6270;border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:600;white-space:nowrap}.sv-pill-step.red{background:#fdeaec;color:#c00018}
+.sv-step-form{border:1px solid #e4e5e8;border-radius:6px;padding:14px 16px 2px;margin-bottom:14px;background:#fafafb}.sv-sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.sv-sh-r{display:flex;gap:8px;align-items:center}.sv-step-order{display:inline-flex;gap:4px;align-items:center}.sv-step-order button{width:28px;height:28px;border:1px solid #dcdde1;border-radius:5px;background:#fff;color:#333;font-size:16px;line-height:1}.sv-step-order button:hover:not(:disabled){background:#f6f6f8}.sv-step-order button:disabled{opacity:.4;cursor:not-allowed}
+.sv-link{border:0;background:none;color:var(--red);font-weight:700;font-size:12px;padding:6px 8px;cursor:pointer}.sv-link:hover{text-decoration:underline}
+.sv-step{display:flex;gap:12px;align-items:flex-start;border:1px solid #e4e5e8;border-radius:6px;padding:14px 12px;margin-bottom:12px;background:#fff}.sv-step.dragging{opacity:.4}.sv-step.over{border-color:var(--red);box-shadow:0 0 0 2px rgba(200,16,46,.12)}
+.sv-drag{border:0;background:none;padding:2px;cursor:grab;border-radius:4px;align-self:center;display:grid;place-items:center}.sv-drag svg{width:20px;height:20px;fill:#777}.sv-drag:hover svg{fill:#333}.sv-drag:focus-visible{outline:2px solid rgba(200,16,46,.4)}
+.sv-step .sv-pill-step{margin-top:1px;min-width:58px;text-align:center}
+.sv-sb{flex:1;min-width:0}.sv-sb .t{font-size:14px;font-weight:600;color:#111}.sv-sb .o{font-size:12px;font-weight:600;color:#c00018;margin-top:3px}.sv-sb .d{font-size:12px;color:#6b7080;margin-top:6px;line-height:1.5}
+.sv-sa{display:flex;gap:8px;flex:none}
+.sv-emptyrow{border:1px dashed #d4d6db;border-radius:6px;padding:22px;text-align:center;color:#6b7080;font-size:12.5px;margin-bottom:14px}
+.sv-banner{background:#fff0f2;border:1px solid #f3cbd2;color:#b20e2b;border-radius:6px;padding:10px 12px;font-size:12px;margin:0 0 14px;outline:none}
+.sv-foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:14px;flex-wrap:wrap}.sv-foot .note{font-size:12px;color:#6b7080}.sv-foot .btns{display:flex;gap:14px}.sv-foot .sv-btn{min-width:110px;height:42px}.sv-foot .sv-btn.red{min-width:160px}
+@media(max-width:1000px){.sv-form.add,.sv-form.edit{grid-template-columns:1fr}.sv-stats{grid-template-columns:1fr}.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sv-search{max-width:none}}
+@media(max-width:600px){.sv h1{font-size:23px}.sv-toolbar .sv-btn.red{margin-left:0!important;width:100%}.sv-step{flex-wrap:wrap}.sv-foot .btns{width:100%}.sv-foot .sv-btn,.sv-foot .sv-btn.red{flex:1;min-width:0}.dashboard-stats{gap:9px}.dashboard-stat{padding:13px}.dashboard-stat strong{font-size:22px}.dashboard-grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div id="authLoading" role="status" aria-live="polite"><img src="guideu-thumbmark.png" alt=""><span>Checking your session…</span></div>
+<section id="login" class="hidden">
+ <img class="login-logo" src="data:image/png;base64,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" alt="GuideU" width="214" height="155">
+ <div class="login-card">
+  <h1>Admin Login</h1>
+  <p class="sub">Sign in to manage GuideU system</p>
+  <form id="loginForm" autocomplete="on">
+   <div class="lf">
+    <label class="lf-label" for="loginEmail">Username</label>
+    <div class="lf-input"><svg class="lf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><input id="loginEmail" type="text" placeholder="Enter username" autocomplete="username" required></div>
+   </div>
+   <div class="lf">
+    <label class="lf-label" for="loginPassword">Password</label>
+    <div class="lf-input"><svg class="lf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="lf-eye" id="togglePw" type="button" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></button></div>
+   </div>
+   <div class="lf-row">
+    <label class="lf-remember"><input type="checkbox" id="rememberMe"> Remember me</label>
+    <a href="#" class="lf-forgot" id="forgotLink">Forgot Password?</a>
+   </div>
+   <button class="lf-btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>Login</button>
+  </form>
+ </div>
+ <svg class="login-skyline" viewBox="0 0 1041 175" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8 158 C200 143 840 143 1033 158 Z" fill="#e3e3e4"/><g fill="#dcdce1"><ellipse cx="30" cy="108.5" rx="18.0" ry="21.5"/><circle cx="21.9" cy="99.0" r="9.9"/><circle cx="38.1" cy="99.9" r="9.0"/><circle cx="30.0" cy="93.9" r="9.0"/><rect x="28" y="122" width="4" height="24"/></g><g fill="#d5d5d9"><ellipse cx="72" cy="92.0" rx="21.0" ry="30.0"/><circle cx="62.5" cy="78.8" r="11.6"/><circle cx="81.5" cy="80.0" r="10.5"/><circle cx="72.0" cy="71.6" r="10.5"/><rect x="70" y="114" width="4" height="32"/></g><g fill="#d3d3d7"><ellipse cx="103" cy="116.0" rx="14.0" ry="14.0"/><circle cx="96.7" cy="109.8" r="7.7"/><circle cx="109.3" cy="110.4" r="7.0"/><circle cx="103.0" cy="106.5" r="7.0"/><rect x="101" y="122" width="4" height="24"/></g><g fill="#d0d0d4"><ellipse cx="160" cy="125.5" rx="9.0" ry="8.5"/><circle cx="155.9" cy="121.8" r="5.0"/><circle cx="164.1" cy="122.1" r="4.5"/><circle cx="160.0" cy="119.7" r="4.5"/><rect x="158" y="126" width="4" height="20"/></g><g fill="#cfcfd3"><ellipse cx="57" cy="126.0" rx="9.0" ry="8.0"/><circle cx="53.0" cy="122.5" r="5.0"/><circle cx="61.0" cy="122.8" r="4.5"/><circle cx="57.0" cy="120.6" r="4.5"/><rect x="55" y="126" width="4" height="20"/></g><g fill="#d6d6da"><ellipse cx="380" cy="123.0" rx="15.0" ry="13.0"/><circle cx="373.2" cy="117.3" r="8.2"/><circle cx="386.8" cy="117.8" r="7.5"/><circle cx="380.0" cy="114.2" r="7.5"/><rect x="378" y="128" width="4" height="18"/></g><g fill="#d0d0d4"><ellipse cx="420" cy="128.0" rx="11.0" ry="8.0"/><circle cx="415.1" cy="124.5" r="6.1"/><circle cx="424.9" cy="124.8" r="5.5"/><circle cx="420.0" cy="122.6" r="5.5"/><rect x="418" y="128" width="4" height="18"/></g><g fill="#d0d0d4"><ellipse cx="608" cy="123.0" rx="16.0" ry="15.0"/><circle cx="600.8" cy="116.4" r="8.8"/><circle cx="615.2" cy="117.0" r="8.0"/><circle cx="608.0" cy="112.8" r="8.0"/><rect x="606" y="130" width="4" height="16"/></g><g fill="#d6d6da"><ellipse cx="630" cy="130.0" rx="10.0" ry="8.0"/><circle cx="625.5" cy="126.5" r="5.5"/><circle cx="634.5" cy="126.8" r="5.0"/><circle cx="630.0" cy="124.6" r="5.0"/><rect x="628" y="130" width="4" height="16"/></g><g fill="#d4d4d8"><ellipse cx="928" cy="104.0" rx="19.0" ry="24.0"/><circle cx="919.5" cy="93.4" r="10.5"/><circle cx="936.5" cy="94.4" r="9.5"/><circle cx="928.0" cy="87.7" r="9.5"/><rect x="926" y="120" width="4" height="26"/></g><g fill="#d9d9dd"><ellipse cx="962" cy="92.5" rx="21.0" ry="32.5"/><circle cx="952.5" cy="78.2" r="11.6"/><circle cx="971.5" cy="79.5" r="10.5"/><circle cx="962.0" cy="70.4" r="10.5"/><rect x="960" y="117" width="4" height="29"/></g><g fill="#d4d4d8"><ellipse cx="995" cy="108.0" rx="14.0" ry="20.0"/><circle cx="988.7" cy="99.2" r="7.7"/><circle cx="1001.3" cy="100.0" r="7.0"/><circle cx="995.0" cy="94.4" r="7.0"/><rect x="993" y="120" width="4" height="26"/></g><g fill="#d0d0d4"><ellipse cx="910" cy="115.0" rx="15.0" ry="15.0"/><circle cx="903.2" cy="108.4" r="8.2"/><circle cx="916.8" cy="109.0" r="7.5"/><circle cx="910.0" cy="104.8" r="7.5"/><rect x="908" y="122" width="4" height="24"/></g><g fill="#d0d0d4"><ellipse cx="865" cy="123.0" rx="11.0" ry="11.0"/><circle cx="860.0" cy="118.2" r="6.1"/><circle cx="870.0" cy="118.6" r="5.5"/><circle cx="865.0" cy="115.5" r="5.5"/><rect x="863" y="126" width="4" height="20"/></g><g fill="#c9c9ca"><ellipse cx="135" cy="66.5" rx="39.0" ry="51.5"/><circle cx="117.5" cy="43.8" r="21.5"/><circle cx="152.6" cy="45.9" r="19.5"/><circle cx="135.0" cy="31.5" r="19.5"/><rect x="133" y="110" width="4" height="38"/></g><g fill="#cacacb"><ellipse cx="885" cy="66.5" rx="36.0" ry="51.5"/><circle cx="868.8" cy="43.8" r="19.8"/><circle cx="901.2" cy="45.9" r="18.0"/><circle cx="885.0" cy="31.5" r="18.0"/><rect x="883" y="110" width="4" height="38"/></g><g fill="#c9c9cc"><rect x="324" y="120" width="32" height="26"/><polygon points="321,121 340.0,112 359,121"/></g><g fill="#e9e9ec"><rect x="330.0" y="128" width="4" height="6" rx="1"/><rect x="338.0" y="128" width="4" height="6" rx="1"/><rect x="346.0" y="128" width="4" height="6" rx="1"/></g><g fill="#c9c9cc"><rect x="667" y="121" width="28" height="25"/><polygon points="664,122 681.0,113 698,122"/></g><g fill="#e9e9ec"><rect x="672.3" y="129" width="4" height="6" rx="1"/><rect x="679.0" y="129" width="4" height="6" rx="1"/><rect x="685.7" y="129" width="4" height="6" rx="1"/></g><g fill="#d3d3d6"><rect x="175" y="96" width="145" height="50"/><rect x="210" y="72" width="52" height="74"/><polygon points="206,73 236.0,62 266,73"/><rect x="173" y="93" width="149" height="4"/></g><path d="M229 146 V129 a7 7 0 0 1 14 0 V146Z" fill="#bfbfc3"/><g fill="#e6e6e9"><rect x="181.0" y="104" width="5" height="8" rx="1"/><rect x="190.0" y="104" width="5" height="8" rx="1"/><rect x="199.0" y="104" width="5" height="8" rx="1"/><rect x="181.0" y="120" width="5" height="8" rx="1"/><rect x="190.0" y="120" width="5" height="8" rx="1"/><rect x="199.0" y="120" width="5" height="8" rx="1"/></g><g fill="#e6e6e9"><rect x="268.5" y="104" width="5" height="8" rx="1"/><rect x="278.5" y="104" width="5" height="8" rx="1"/><rect x="288.5" y="104" width="5" height="8" rx="1"/><rect x="298.5" y="104" width="5" height="8" rx="1"/><rect x="308.5" y="104" width="5" height="8" rx="1"/><rect x="268.5" y="120" width="5" height="8" rx="1"/><rect x="278.5" y="120" width="5" height="8" rx="1"/><rect x="288.5" y="120" width="5" height="8" rx="1"/><rect x="298.5" y="120" width="5" height="8" rx="1"/><rect x="308.5" y="120" width="5" height="8" rx="1"/></g><g fill="#e6e6e9"><rect x="225.0" y="84" width="4" height="9" rx="1"/><rect x="243.0" y="84" width="4" height="9" rx="1"/></g><g fill="#d6d6d7"><rect x="697" y="98" width="149" height="48"/><rect x="760" y="76" width="46" height="70"/><polygon points="756,77 783.0,66 810,77"/><rect x="695" y="95" width="153" height="4"/></g><path d="M776 146 V129 a7 7 0 0 1 14 0 V146Z" fill="#bfbfc3"/><g fill="#e6e6e9"><rect x="707.7" y="106" width="5" height="8" rx="1"/><rect x="726.0" y="106" width="5" height="8" rx="1"/><rect x="744.3" y="106" width="5" height="8" rx="1"/><rect x="707.7" y="122" width="5" height="8" rx="1"/><rect x="726.0" y="122" width="5" height="8" rx="1"/><rect x="744.3" y="122" width="5" height="8" rx="1"/></g><g fill="#e6e6e9"><rect x="810.7" y="106" width="5" height="8" rx="1"/><rect x="817.1" y="106" width="5" height="8" rx="1"/><rect x="823.5" y="106" width="5" height="8" rx="1"/><rect x="829.9" y="106" width="5" height="8" rx="1"/><rect x="836.3" y="106" width="5" height="8" rx="1"/><rect x="810.7" y="122" width="5" height="8" rx="1"/><rect x="817.1" y="122" width="5" height="8" rx="1"/><rect x="823.5" y="122" width="5" height="8" rx="1"/><rect x="829.9" y="122" width="5" height="8" rx="1"/><rect x="836.3" y="122" width="5" height="8" rx="1"/></g><g fill="#e6e6e9"><rect x="773.5" y="88" width="4" height="9" rx="1"/><rect x="788.5" y="88" width="4" height="9" rx="1"/></g><g fill="#c3c3c6"><rect x="437" y="110" width="153" height="40"/><rect x="465" y="95" width="97" height="55"/><polygon points="476,96 513,84 550,96"/><circle cx="513" cy="89" r="4"/></g><path d="M505 150 V127 a8 8 0 0 1 16 0 V150Z" fill="#aeaeb2"/><g fill="#dcdcdf"><rect x="445.5" y="118" width="5" height="8" rx="1"/><rect x="457.5" y="118" width="5" height="8" rx="1"/><rect x="445.5" y="132" width="5" height="8" rx="1"/><rect x="457.5" y="132" width="5" height="8" rx="1"/></g><g fill="#dcdcdf"><rect x="567.0" y="118" width="5" height="8" rx="1"/><rect x="578.0" y="118" width="5" height="8" rx="1"/><rect x="567.0" y="132" width="5" height="8" rx="1"/><rect x="578.0" y="132" width="5" height="8" rx="1"/></g><g fill="#dcdcdf"><rect x="471.9" y="104" width="5" height="9" rx="1"/><rect x="480.6" y="104" width="5" height="9" rx="1"/><rect x="489.4" y="104" width="5" height="9" rx="1"/><rect x="498.1" y="104" width="5" height="9" rx="1"/><rect x="471.9" y="120" width="5" height="9" rx="1"/><rect x="480.6" y="120" width="5" height="9" rx="1"/><rect x="489.4" y="120" width="5" height="9" rx="1"/><rect x="498.1" y="120" width="5" height="9" rx="1"/></g><g fill="#dcdcdf"><rect x="524.0" y="104" width="5" height="9" rx="1"/><rect x="533.0" y="104" width="5" height="9" rx="1"/><rect x="542.0" y="104" width="5" height="9" rx="1"/><rect x="551.0" y="104" width="5" height="9" rx="1"/><rect x="524.0" y="120" width="5" height="9" rx="1"/><rect x="533.0" y="120" width="5" height="9" rx="1"/><rect x="542.0" y="120" width="5" height="9" rx="1"/><rect x="551.0" y="120" width="5" height="9" rx="1"/></g></svg>
+</section>
+<section id="app" class="hidden">
+ <aside class="sidebar">
+  <div class="side-brand"><img class="side-logo" src="guideu-thumbmark.png" alt="GuideU logo"><small>ADMIN PORTAL</small></div>
+  <div class="nav-label">Main menu</div><nav class="nav">
+   <button data-page="dashboard" class="active"><span class="ico">▦</span><span class="nav-text">Dashboard</span></button>
+   <button data-page="services"><span class="ico">▤</span><span class="nav-text">Service Management</span></button>
+   <button data-page="offices"><span class="ico">⌖</span><span class="nav-text">Office Management</span></button>
+   <button data-page="appsettings"><span class="ico">⚙</span><span class="nav-text">App Settings</span></button>
+   <button data-page="feedback" aria-label="User Feedback &amp; Concerns"><span class="ico">◉</span><span class="nav-text">User Feedback &amp; Concerns</span><span id="feedbackNavBadge" class="feedback-nav-badge" aria-live="polite" hidden></span></button>
+   <button data-page="users"><span class="ico">♙</span><span class="nav-text">User Management</span></button>
+   <button data-page="logs"><span class="ico">☷</span><span class="nav-text">Navigation Activity Logs</span></button>
+  </nav>
+  <div class="nav-label">Account</div><nav class="nav"><button id="logout"><span class="ico">⇥</span><span class="nav-text">Logout</span></button></nav>
+  <div class="side-bottom">GuideU Campus Navigation System<br>Administrative Configuration</div>
+ </aside>
+ <main class="main"><header class="topbar"><div class="crumb">GuideU / <b id="crumb">Dashboard</b></div><div class="admin"><button type="button" class="account-trigger admin" onclick="openAccountSettings()" aria-label="Open admin account settings"><span class="avatar">AD</span><span class="admin-name"><b>Administrator</b><span class="muted" style="display:block;font-size:10px;margin-top:2px">System Admin</span></span></button></div></header><div class="content" id="view"></div></main>
+</section>
+<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<script>
+const KEY='guideu_admin_prototype_v1';
+const FIREBASE_ADMIN_UID='oYJ7iSsUBnOQ22YoPGFzEzohQWg2';
+const initial={
+ services:[
+  {id:'SVC-001',name:'Admission Application',description:'Complete the admission process and submit the required application documents.',requirements:'Application form, valid ID, academic records',status:'Published',updated:'2026-11-12',steps:[{id:'ST-1',title:'Admission Office',description:'Submit the admission application and initial requirements.',officeId:'OFF-1'},{id:'ST-2',title:'Assessment Office',description:'Proceed for evaluation and assessment.',officeId:'OFF-2'},{id:'ST-3',title:'Registrar',description:'Complete the registration and record verification.',officeId:'OFF-3'}]},
+  {id:'SVC-002',name:'Requesting Academic Records',description:'Request official academic documents from the university.',requirements:'Request form, valid ID, authorization letter if applicable',status:'Published',updated:'2026-11-11',steps:[{id:'ST-4',title:'Registrar',description:'Submit the academic records request.',officeId:'OFF-3'},{id:'ST-5',title:'Cashier',description:'Settle the applicable processing fee.',officeId:'OFF-4'}]}
+ ],
+ offices:[
+  {id:'OFF-1',name:'Admission Office',description:'Handles admission applications and applicant inquiries.',latitude:'13.6212',longitude:'123.1948',building:'Main Building',floor:'Ground Floor',photo:''},
+  {id:'OFF-2',name:'Assessment Office',description:'Assesses applicant documents and academic qualifications.',latitude:'13.6215',longitude:'123.1950',building:'Main Building',floor:'Ground Floor',photo:''},
+  {id:'OFF-3',name:'Registrar',description:'Maintains student records and processes academic documents.',latitude:'13.6218',longitude:'123.1953',building:'Administration Building',floor:'2nd Floor',photo:''},
+  {id:'OFF-4',name:'Cashier',description:'Processes payments and issues official receipts.',latitude:'13.6216',longitude:'123.1955',building:'Administration Building',floor:'Ground Floor',photo:''}
+ ],
+ users:[
+  {id:'USR-001',name:'Juan Dela Cruz',email:'juan@example.com',status:'Active'},
+  {id:'USR-002',name:'Maria Santos',email:'maria@example.com',status:'Active'},
+  {id:'USR-003',name:'Pedro Reyes',email:'pedro@example.com',status:'Inactive'}
+ ],
+ logs:[
+  {id:'LOG-1001',userId:'USR-001',service:'Admission Application',office:'Admission Office',started:'2026-11-10 08:32',arrived:'2026-11-10 08:39',duration:'7 min',status:'Completed',date:'Nov 10, 2026'},
+  {id:'LOG-1002',userId:'USR-001',service:'Admission Application',office:'Assessment Office',started:'2026-11-10 08:40',arrived:'2026-11-10 08:46',duration:'6 min',status:'Completed',date:'Nov 10, 2026'},
+  {id:'LOG-1003',userId:'USR-002',service:'Requesting Academic Records',office:'Registrar',started:'2026-11-11 10:05',arrived:'—',duration:'—',status:'In Progress',date:'Nov 11, 2026'},
+  {id:'LOG-1004',userId:'USR-003',service:'Requesting Academic Records',office:'Cashier',started:'2026-11-08 13:15',arrived:'—',duration:'—',status:'Pending',date:'Nov 08, 2026'}
+ ]
+};
+const ADMIN_PAGES=['dashboard','services','offices','appsettings','feedback','users','logs'];
+function pageFromHash(){let page=location.hash.slice(1);return ADMIN_PAGES.includes(page)?page:'dashboard'}
+let db=loadDB(),currentPage=pageFromHash(),activeUser=null;
+let navigationSummaries=[],navigationSummariesError='';
+let navigationLogsActionRunning=false;
+let firebaseAuthUsers=[],firebaseAuthUsersLoading=false,firebaseAuthUsersError='',firebaseAuthUsersLoadedAt=0,userSearchQuery='',firebaseAuthUsersPageTokens=[null],firebaseAuthUsersPageIndex=0,firebaseAuthUsersNextPageToken=null,firebaseAuthUsersActionUid='';
+let privacyAcknowledgments={},privacyAcknowledgmentsLoading=false,privacyAcknowledgmentsError='',privacyAcknowledgmentsLoadedAt=0;
+let dashboardFirebaseUserCount=null,dashboardFirebaseUserCountLoading=false,dashboardFirebaseUserCountError='',dashboardFirebaseUserCountLoadedAt=0;
+function loadDB(){try{let stored=JSON.parse(localStorage.getItem(KEY));return stored&&typeof stored==='object'?{...structuredClone(initial),...stored,services:Array.isArray(stored.services)?stored.services:structuredClone(initial.services),offices:Array.isArray(stored.offices)?stored.offices:structuredClone(initial.offices),users:Array.isArray(stored.users)?stored.users:structuredClone(initial.users),logs:Array.isArray(stored.logs)?stored.logs:structuredClone(initial.logs)}:structuredClone(initial)}catch(e){return structuredClone(initial)}}
+function save(){try{let raw=localStorage.getItem(KEY),stored={};if(raw){try{stored=JSON.parse(raw)||{}}catch(error){console.error('Existing local data is not valid JSON; it was not overwritten.',error);toast('Existing local data could not be read and was not overwritten. Repair the stored data before saving.');return}}localStorage.setItem(KEY,JSON.stringify({...stored,users:db.users,logs:db.logs}))}catch(error){console.error('Failed to save local user or activity data.',error);toast('Failed to save local user or activity data.')}}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s,duration=2300){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(window.guideUToastTimer);window.guideUToastTimer=setTimeout(()=>t.classList.add('hidden'),duration)}
+function reportFirestoreFailure(action,error){
+ let code=error?.code||'unknown',message=error?.message||String(error),hint='';
+ if(code==='permission-denied')hint=' Verify that Firestore Rules allow this operation for the configured admin UID; do not make writes public.';
+ else if(code==='unauthenticated'||code==='guideu/admin-required'||code==='auth/required'||code==='auth/id-token-failed')hint=' Sign in with the authorized Firebase administrator account and retry.';
+ else if(code==='cloudinary/signing-unauthorized')hint=' Confirm the Worker validates Firebase ID tokens for project guideu-43064 and that this account is authorized.';
+ else if(code==='cloudinary/signing-network-error')hint=' Check the Worker URL and its CORS allowlist for this website origin, POST, and the Authorization header.';
+ else if(code.startsWith('cloudinary/'))hint=' Check the Worker signing configuration, signed preset, Cloudinary response, and network connection.';
+ console.error(`${action} failed.`,{code,message,uid:window.guideUAuthUid||null});
+ toast(`${action} failed [${code}]: ${message}${hint}`,10000);
+}
+function showApp() {if(!window.guideUAdminAuthenticated)return;document.getElementById('authLoading').classList.add('hidden');document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render()}
+window.guideUDataReady={services:false,offices:false,navigationSummaries:false,appGeneral:false,appMap:false,developers:false,feedback:false};
+window.appGeneralSettings={};
+window.appMapSettings={};
+window.appDevelopers=[];
+window.appAboutSections=[];
+window.appProfileSections=[];
+window.appUserFeedback=[];
+window.guideUSetRemoteData=data=>{
+ db.services=data.services;db.offices=data.offices;navigationSummaries=data.navigationSummaries||[];
+ window.appGeneralSettings=data.appGeneral||{};
+ window.appMapSettings=data.appMap||{};
+ window.appDevelopers=data.developers||[];
+ window.appAboutSections=data.aboutSections||[];
+ window.appProfileSections=data.profileSections||[];
+ window.appUserFeedback=data.feedback||[];
+ window.guideUDataReady=data.ready;
+ updateFeedbackNotification(window.appUserFeedback);
+ if(data.ready.navigationSummaries)navigationSummariesError='';
+ if(window.guideUAdminAuthenticated&&!draft&&!document.getElementById('modalRoot').innerHTML)render()
+};
+function updateFeedbackNotification(feedback){
+ const badge=document.getElementById('feedbackNavBadge');
+ if(!badge)return;
+ const count=feedback.filter(item=>String(item.status||'New')==='New').length;
+ badge.textContent=count>99?'99+':String(count);
+ badge.hidden=count===0;
+ badge.title=count===1?'1 new feedback submission':`${count} new feedback submissions`;
+}
+window.guideUFirestoreError=message=>{if(message.startsWith('Failed to load navigationSummaries:'))navigationSummariesError=message;toast(message)};
+function newRecordId(prefix){return `${prefix}-${crypto.randomUUID()}`}
+const REMEMBER_KEY='guideu_admin_username';
+function restoreRemembered(){try{if(localStorage.getItem(REMEMBER_KEY)){document.getElementById('loginEmail').value='admin';document.getElementById('rememberMe').checked=true}}catch(error){console.error('Unable to restore the remembered admin username.',error)}}
+document.getElementById('loginForm').addEventListener('submit',e=>e.preventDefault());
+document.getElementById('togglePw').addEventListener('click',()=>{let i=document.getElementById('loginPassword'),show=i.type==='password';i.type=show?'text':'password';document.getElementById('togglePw').setAttribute('aria-label',show?'Hide password':'Show password')});
+document.getElementById('forgotLink').addEventListener('click',e=>{e.preventDefault();toast('Please contact the system administrator to reset your password.')});
+normalizeDB();
+restoreRemembered();
+document.getElementById('logout').onclick=()=>{if(window.guideUSignOut)window.guideUSignOut()};
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function head(title,desc,action=''){return `<div class="page-head"><div><div class="eyebrow">GuideU administration</div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
+function stat(label,value,icon,note){return `<div class="dashboard-stat"><div class="dashboard-stat-top"><span>${label}</span><span class="dashboard-stat-icon">${icon}</span></div><strong>${value}</strong><small>${note}</small></div>`}
+function render(){document.getElementById('crumb').textContent=({dashboard:'Dashboard',services:'Service Management',offices:'Office Management',appsettings:'App Settings',feedback:'User Feedback & Concerns',users:'User Management',logs:'Navigation Activity Logs'})[currentPage];document.querySelectorAll('.nav button[data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page===currentPage));({dashboard:renderDashboard,services:renderServices,offices:renderOffices,appsettings:renderAppSettings,feedback:renderFeedback,users:renderUsers,logs:renderLogs})[currentPage]();if(currentPage==='users'){refreshFirebaseAuthUsers();refreshPrivacyAcknowledgments()}if(currentPage==='dashboard')refreshDashboardFirebaseUserCount()}
+function renderDashboard(){
+ let completed=db.logs.filter(x=>x.status==='Completed').length;
+ let serviceCount=window.guideUDataReady.services?db.services.length:'Loading…';
+ let officeCount=window.guideUDataReady.offices?db.offices.length:'Loading…';
+ let userCount=dashboardFirebaseUserCountLoading?'Loading…':dashboardFirebaseUserCountError?'Unavailable':dashboardFirebaseUserCount??'Loading…';
+ let services=[...db.services].sort((a,b)=>String(b.updated||'').localeCompare(String(a.updated||''))).slice(0,4).map(s=>{
+  let stepCount=(s.steps||[]).length,officeCount=svOffices(s);
+  let stepLabel=`${stepCount} step${stepCount===1?'':'s'}`,officeLabel=`${officeCount} office${officeCount===1?'':'s'}`;
+  return `<div class="dashboard-item"><div class="dashboard-service-info"><div class="dashboard-item-title">${esc(s.name)}</div><div class="dashboard-item-detail">${stepLabel} · ${officeLabel}</div></div><time class="dashboard-service-date">${esc(fmtDate(s.updated))}</time></div>`;
+ }).join('');
+ let activity=db.logs.slice(-4).reverse().map(l=>`<div class="dashboard-item"><div><div class="dashboard-item-title">${esc(l.service)}</div><div class="dashboard-item-detail">${esc(userName(l.userId))} · ${esc(l.office)}</div></div>${status(l.status)}</div>`).join('');
+ document.getElementById('view').innerHTML=`<div class="sv">${svCrumb(false).replace('Services &amp; workflows','Dashboard')}
+  <h1>Dashboard</h1>
+  <p class="sv-sub">Overview of GuideU services, campus offices, registered users, and navigation activity.</p>
+  <div class="dashboard-stats">${stat('Academic Services',serviceCount,'▤','Configured service templates')}${stat('Campus Offices',officeCount,'⌖','Registered destinations')}${stat('User Accounts',userCount,'♙','Firebase Authentication accounts')}${stat('Completed Steps',completed,'✓','Recorded completed arrivals')}</div>
+  <div class="dashboard-grid">
+   <section class="sv-card dashboard-card"><div class="dashboard-card-head"><h2>Recently Added Services</h2><button class="link-btn" onclick="go('services')">View all →</button></div><div class="dashboard-card-body">${services||`<div class="empty">${window.guideUDataReady.services?'No services yet.':'Loading services from Firestore…'}</div>`}</div></section>
+   <section class="sv-card dashboard-card"><div class="dashboard-card-head"><h2>Recent Navigation Activity</h2><button class="link-btn" onclick="go('logs')">View logs →</button></div><div class="dashboard-card-body">${activity||'<div class="empty">No activity recorded.</div>'}</div></section>
+  </div>
+  <div class="sv-note-card"><b>System configuration</b><p>Services, offices, and authentication accounts are managed through Firebase. Navigation activity and supplemental user profile data remain stored in this browser.</p></div>
+ </div>`;
+}
+async function refreshDashboardFirebaseUserCount(){
+if(dashboardFirebaseUserCountLoading||Date.now()-dashboardFirebaseUserCountLoadedAt<30000)return;
+dashboardFirebaseUserCountLoading=true;
+dashboardFirebaseUserCountError='';
+if(currentPage==='dashboard')renderDashboard();
+try{
+ dashboardFirebaseUserCount=await window.guideUAuthUsers.count();
+ dashboardFirebaseUserCountLoadedAt=Date.now();
+}catch(error){
+ dashboardFirebaseUserCountError=`Unable to load Firebase user count [${error?.code||'unknown'}]: ${error?.message||String(error)}`;
+ console.error('Failed to retrieve Firebase Authentication user count.',{code:error?.code||'unknown',message:error?.message||String(error)});
+ if(currentPage==='dashboard')toast(dashboardFirebaseUserCountError,10000);
+}finally{
+ dashboardFirebaseUserCountLoadedAt=Date.now();
+ dashboardFirebaseUserCountLoading=false;
+ if(currentPage==='dashboard')renderDashboard();
+}
+}
+function go(p){if(!ADMIN_PAGES.includes(p))return;currentPage=p;history.replaceState(null,'',`#${p}`);document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+function status(s){let c=s==='Completed'?'green':s==='In Progress'?'amber':'red';return `<span class="pill ${c}">${esc(s)}</span>`}
+/* ===== Services: list -> add / edit (full pages) -> delete (confirm) ===== */
+const IC={
+ search:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>',
+ edit:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>',
+ drag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>'
+};
+const sv={q:'',status:'All',page:1,size:6};
+const svStatusPending=new Set();
+let draft=null,dragI=null;
+
+function todayISO(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDate(iso){let d=new Date(iso+'T00:00:00');return isNaN(d)?'—':d.toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})}
+function fmtFirebaseDate(value,includeTime=false){
+ if(value===null||value===undefined||value==='')return '—';
+ if(typeof value==='object'){
+  if(typeof value.toDate==='function'){
+   value=value.toDate();
+  }else if(typeof value.seconds==='number'){
+   value=new Date(value.seconds*1000);
+  }else if(typeof value._seconds==='number'){
+   value=new Date(value._seconds*1000);
+  }
+ }
+ let dateValue=typeof value==='number'||/^\d+$/.test(String(value))?Number(value):value;
+ let date=new Date(dateValue);
+ if(Number.isNaN(date.getTime()))return '—';
+ return date.toLocaleString('en-US',includeTime?{month:'short',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit'}:{month:'short',day:'2-digit',year:'numeric'});
+}
+function normalizeDB(){db.services.forEach(s=>{
+ if(typeof s.requirements==='string')s.requirements=s.requirements.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1));
+ if(!Array.isArray(s.requirements))s.requirements=[];
+ s.tags=normalizeTags(s.tags);
+ if(!s.status)s.status='Published';
+ if(!s.updated)s.updated=todayISO();
+ if(!Array.isArray(s.steps))s.steps=[];
+});db.offices.forEach(o=>{o.tags=normalizeTags(o.tags)})}
+function normalizeTags(value){
+ let tags=Array.isArray(value)?value:typeof value==='string'?[value]:[];
+ let seen=new Set();
+ return tags.flatMap(tag=>typeof tag==='string'?tag.split(','):[]).map(tag=>tag.trim()).filter(tag=>{
+  let key=tag.toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;
+ });
+}
+function svCrumb(link){return `<div class="sv-crumb"><a href="#" onclick="go('dashboard');return false">Dashboard</a><span class="sep">›</span>${link?'<a href="#" onclick="renderServices();return false">Services &amp; workflows</a>':'<span>Services &amp; workflows</span>'}</div>`}
+function svOffices(s){return new Set(s.steps.map(x=>x.officeId).filter(Boolean)).size}
+
+/* ---------- 1. Manage services (list) ---------- */
+function renderServices(){
+ draft=null;
+ let isReady=window.guideUDataReady.services,total=isReady?db.services.length:'…',pub=isReady?db.services.filter(s=>s.status==='Published').length:'…',draftCount=isReady?db.services.length-pub:'…';
+ document.getElementById('view').innerHTML=`<div class="sv">${svCrumb(false)}<h1>Manage services</h1><p class="sv-sub">Create and maintain the services available in GuideU.</p>
+ <div class="sv-stats">
+  <div class="sv-stat"><div class="l">Total services</div><div class="r"><strong>${total}</strong><small>Available campus services</small></div></div>
+  <div class="sv-stat"><div class="l">Published</div><div class="r"><strong>${pub}</strong><small>Visible to GuideU users</small></div></div>
+  <div class="sv-stat"><div class="l">Drafts</div><div class="r"><strong>${draftCount}</strong><small>Not yet visible to users</small></div></div>
+ </div>
+ <div class="sv-toolbar">
+  <div class="sv-search">${IC.search}<input id="svSearch" type="search" placeholder="Search by name, description, or tags" value="${esc(sv.q)}" oninput="sv.q=this.value;sv.page=1;svTable()" aria-label="Search services by name, description, or tags"></div>
+  <div class="sv-select">${IC.chev}<select id="svStatusFilter" onchange="sv.status=this.value;sv.page=1;svTable()" aria-label="Filter by status"><option value="All"${sv.status==='All'?' selected':''}>All statuses</option><option${sv.status==='Published'?' selected':''}>Published</option><option${sv.status==='Draft'?' selected':''}>Draft</option></select></div>
+  <button class="sv-btn red" style="margin-left:auto" onclick="addService()">${IC.plus}Add service</button>
+ </div>
+ <div class="sv-card" id="svTable"></div>
+ <p class="sv-help">Select Edit to update service details, office steps, and descriptions.</p></div>`;
+ svTable();
+}
+function svFiltered(){let q=sv.q.trim().toLowerCase();return db.services.map((s,i)=>({s,i})).filter(({s})=>(sv.status==='All'||s.status===sv.status)&&(!q||(s.name+' '+s.description+' '+normalizeTags(s.tags).join(' ')).toLowerCase().includes(q))).sort((a,b)=>b.s.updated.localeCompare(a.s.updated)||b.i-a.i).map(x=>x.s)}
+function svTable(){
+ let list=svFiltered(),pages=Math.max(1,Math.ceil(list.length/sv.size));
+ if(sv.page>pages)sv.page=pages;if(sv.page<1)sv.page=1;
+ let start=(sv.page-1)*sv.size,slice=list.slice(start,start+sv.size);
+ let rows=slice.map(s=>{let n=s.steps.length,o=svOffices(s);return `<tr>
+  <td><div class="sv-name">${esc(s.name)}</div><div class="sv-desc">${esc(s.description)}</div></td>
+  <td>${n?`${n} step${n===1?'':'s'} · ${o} office${o===1?'':'s'}`:'<span class="muted">No steps yet</span>'}</td>
+  <td class="muted">${fmtDate(s.updated)}</td>
+  <td><div class="sv-acts"><button class="sv-status sv-status-toggle ${s.status==='Published'?'pub':'draft'}" title="Click to ${s.status==='Published'?'set to Draft':'publish'}" aria-label="${svStatusPending.has(s.id)?'Saving status for':`Click to ${s.status==='Published'?'set to Draft':'publish'}`} ${esc(s.name)}" ${svStatusPending.has(s.id)?'disabled':''} onclick="svToggleStatus('${s.id}')">${svStatusPending.has(s.id)?'Saving…':esc(s.status)}</button><button class="sv-ib" title="Edit" aria-label="Edit ${esc(s.name)}" onclick="editService('${s.id}')">${IC.edit}</button><button class="sv-ib del" title="Delete" aria-label="Delete ${esc(s.name)}" onclick="svConfirmDelete('${s.id}')">${IC.trash}</button></div></td></tr>`}).join('');
+ let empty=!window.guideUDataReady.services?'Loading services from Firestore…':db.services.length?'No services match your search or filter.':'No services yet. Select Add service to create the first one.';
+ let showing=list.length?`Showing ${start+1}–${start+slice.length} of ${list.length} service${list.length===1?'':'s'}`:'Showing 0 services';
+ document.getElementById('svTable').innerHTML=`<div class="sv-tw"><table class="sv-table"><thead><tr><th>Service</th><th>Workflow</th><th>Updated</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="4" class="empty">${empty}</td></tr>`}</tbody></table></div>
+ <div class="sv-pager"><span>${showing}</span><div><button class="sv-btn" ${sv.page<=1?'disabled':''} onclick="sv.page--;svTable()">Previous</button><button class="sv-btn" ${sv.page>=pages?'disabled':''} onclick="sv.page++;svTable()">Next</button></div></div>`;
+}
+
+async function svToggleStatus(id){
+ let service=db.services.find(item=>item.id===id);
+ if(!service||svStatusPending.has(id))return;
+ let status=service.status==='Published'?'Draft':'Published';
+ if(status==='Published'){
+  if(!service.steps.length){
+   toast('Add at least one complete workflow step before publishing.');
+   return;
+  }
+  let incompleteStep=service.steps.find(step=>
+   !step.title?.trim()||!step.description?.trim()||!step.officeId||!db.offices.some(office=>office.id===step.officeId)
+  );
+  if(incompleteStep){
+   toast('Complete each workflow step and assign it to an office before publishing.');
+   return;
+  }
+ }
+ let updatedService={...service,status,updated:todayISO()};
+ svStatusPending.add(id);
+ svTable();
+ try{
+  await window.guideUFirestore.saveService(updatedService,false);
+  db.services=db.services.map(item=>item.id===id?updatedService:item);
+  toast(status==='Published'?'Service published.':'Service moved to Draft.');
+ }catch(error){
+  reportFirestoreFailure('Updating service publication status',error);
+ }finally{
+  svStatusPending.delete(id);
+  svTable();
+ }
+}
+
+/* ---------- delete (from the list) ---------- */
+function confirmBox(title,msg,label,fn){
+ window.modalSave=fn;
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop"><div class="modal" style="width:min(440px,100%)" role="dialog" aria-modal="true"><div class="modal-head"><h2>${title}</h2></div><div class="modal-body"><p style="margin:0;font-size:13px;line-height:1.6;color:#4a4e58">${msg}</p></div><div class="modal-foot"><button class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="modalSave()">${label}</button></div></div></div>`;
+}
+function svConfirmDelete(id){
+ let s=db.services.find(x=>x.id===id);if(!s)return;let n=s.steps.length;
+ confirmBox('Delete this service?',`<b>${esc(s.name)}</b> and its ${n} workflow step${n===1?'':'s'} will be permanently removed. This can’t be undone.`,'Delete service',()=>{
+  toast('Deleting service from Firestore…');window.guideUFirestore.deleteService(id).then(()=>{db.services=db.services.filter(x=>x.id!==id);closeModal();renderServices();toast('Service deleted.')}).catch(error=>{console.error('Failed to delete service from Firestore.',{code:error.code,message:error.message});toast(`Failed to delete service: ${error.message}`)})
+ });
+}
+
+/* ---------- 2/3. Add + edit (shared full-page form) ---------- */
+function newStep(o){return Object.assign({uid:'u'+Math.random().toString(36).slice(2,9),title:'',officeId:'',description:'',open:true},o||{})}
+function addService(){
+ draft={mode:'add',name:'',description:'',tags:'',status:'Draft',requirements:[''],steps:[newStep()],errors:{}};
+ svRender();window.scrollTo(0,0);
+}
+function editService(id){
+ let s=db.services.find(x=>x.id===id);if(!s)return;
+ draft={mode:'edit',id,name:s.name,description:s.description||'',tags:normalizeTags(s.tags).join(', '),status:s.status||'Draft',requirements:[...s.requirements],updated:s.updated,updatedBy:s.updatedBy,errors:{},
+  steps:s.steps.map(st=>newStep({id:st.id,title:st.title||'',officeId:st.officeId||'',description:st.description||'',open:false}))};
+ svRender();window.scrollTo(0,0);
+}
+function svRender(focus){
+ let y=window.scrollY;
+ document.getElementById('view').innerHTML=svFormHTML();
+ window.scrollTo(0,y);
+ if(focus){let el=document.querySelector(focus);if(el)el.focus()}
+}
+function svClear(el,key){delete draft.errors[key];let f=el.closest('.sv-f');if(f)f.classList.remove('err')}
+function svSet(k,el){draft[k]=el.value;svClear(el,k)}
+function svSetReq(i,el){draft.requirements[i]=el.value}
+function svSetStep(i,k,el){draft.steps[i][k]=el.value;svClear(el,'s_'+draft.steps[i].uid+'_'+k)}
+function svAddReq(){draft.requirements.push('');svRender('#rq'+(draft.requirements.length-1))}
+function svDelReq(i){draft.requirements.splice(i,1);svRender()}
+function svReqKey(e,i){if(e.key==='Enter'){e.preventDefault();draft.requirements.splice(i+1,0,'');svRender('#rq'+(i+1))}}
+function svAddStep(){let st=newStep();draft.steps.push(st);svRender('#st_'+st.uid+'_title')}
+function svOpenStep(i){let st=draft.steps[i];st.open=true;svRender('#st_'+st.uid+'_title')}
+function svDelStep(i){
+ let st=draft.steps[i];Object.keys(draft.errors).forEach(k=>{if(k.startsWith('s_'+st.uid))delete draft.errors[k]});
+ draft.steps.splice(i,1);if(draft.mode==='add'&&!draft.steps.length)draft.steps.push(newStep());svRender();
+}
+function svStepDone(i){
+ let st=draft.steps[i],E=draft.errors,bad=false;
+ [['title',!st.title.trim(),'Step name is required.'],['officeId',!st.officeId,'Choose an office.'],['description',!st.description.trim(),'Step description is required.']].forEach(([k,b,m])=>{if(b){E['s_'+st.uid+'_'+k]=m;bad=true}});
+ if(!bad)st.open=false;svRender();if(bad)toast('Please complete this step first.');
+}
+function svMoveStep(i,direction){
+ let next=i+direction;
+ if(next<0||next>=draft.steps.length)return;
+ let step=draft.steps.splice(i,1)[0];
+ draft.steps.splice(next,0,step);
+ svRender(step.open?`#st_${step.uid}_title`:`.sv-step[data-i="${next}"] .sv-drag`);
+}
+/* drag to reorder (closed step cards) */
+function svDragStart(e,i){dragI=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i));e.currentTarget.classList.add('dragging')}
+function svDragOver(e){if(dragI===null)return;e.preventDefault();document.querySelectorAll('.sv-step.over').forEach(x=>x.classList.remove('over'));e.currentTarget.classList.add('over')}
+function svDrop(e,i){e.preventDefault();if(dragI===null||dragI===i){svDragEnd();return}let m=draft.steps.splice(dragI,1)[0];draft.steps.splice(i,0,m);dragI=null;svRender()}
+function svDragEnd(){dragI=null;document.querySelectorAll('.sv-step.dragging,.sv-step.over').forEach(x=>x.classList.remove('dragging','over'))}
+function svHandleKey(e,i){
+ let j=e.key==='ArrowUp'?i-1:e.key==='ArrowDown'?i+1:null;
+ if(j===null||j<0||j>=draft.steps.length)return;e.preventDefault();
+ let m=draft.steps.splice(i,1)[0];draft.steps.splice(j,0,m);svRender(`.sv-step[data-i="${j}"] .sv-drag`);
+}
+
+function svStepForm(st,i){
+ let E=draft.errors,add=draft.mode==='add',u=st.uid,err=k=>E['s_'+u+'_'+k]||'';
+ let opts=db.offices.map(o=>`<option value="${esc(o.id)}"${st.officeId===o.id?' selected':''}>${esc(o.name)}</option>`).join('');
+ return `<div class="sv-step-form">
+  <div class="sv-sh"><span class="sv-pill-step">Step ${i+1}</span><div class="sv-sh-r"><span class="sv-step-order"><button type="button" title="Move step up" aria-label="Move step ${i+1} up" ${i===0?'disabled':''} onclick="svMoveStep(${i},-1)">↑</button><button type="button" title="Move step down" aria-label="Move step ${i+1} down" ${i===draft.steps.length-1?'disabled':''} onclick="svMoveStep(${i},1)">↓</button></span>${add?'':`<button class="sv-link" onclick="svStepDone(${i})">Done</button>`}${add&&draft.steps.length<2?'':`<button class="sv-ib del" title="Delete step" aria-label="Delete step ${i+1}" onclick="svDelStep(${i})">${IC.trash}</button>`}</div></div>
+  <div class="sv-f${err('title')?' err':''}"><label for="st_${u}_title">Step name *</label><input id="st_${u}_title" value="${esc(st.title)}" placeholder="e.g. Submit request" oninput="svSetStep(${i},'title',this)"><div class="sv-msg">${esc(err('title'))}</div></div>
+  <div class="sv-f${err('officeId')?' err':''}"><label for="st_${u}_officeId">Office *</label><select id="st_${u}_officeId" onchange="svSetStep(${i},'officeId',this)"><option value="">Select office</option>${opts}</select><div class="sv-msg">${esc(err('officeId'))}</div></div>
+  <div class="sv-f${err('description')?' err':''}"><label for="st_${u}_description">Step description *</label><textarea id="st_${u}_description" placeholder="What should the user do at this office?" oninput="svSetStep(${i},'description',this)">${esc(st.description)}</textarea><div class="sv-msg">${esc(err('description'))}</div></div>
+ </div>`;
+}
+function svStepCard(st,i){
+ let off=db.offices.find(o=>o.id===st.officeId)?.name||'No office assigned';
+ return `<div class="sv-step" data-i="${i}" draggable="true" ondragstart="svDragStart(event,${i})" ondragover="svDragOver(event)" ondrop="svDrop(event,${i})" ondragend="svDragEnd()">
+  <button class="sv-drag" aria-label="Reorder step ${i+1}: drag, or press the up and down arrow keys" onkeydown="svHandleKey(event,${i})">${IC.drag}</button>
+  <span class="sv-pill-step red">Step ${i+1}</span>
+  <div class="sv-sb"><div class="t">${esc(st.title)}</div><div class="o">${esc(off)}</div><div class="d">${esc(st.description)}</div></div>
+  <div class="sv-sa"><span class="sv-step-order"><button type="button" title="Move step up" aria-label="Move step ${i+1} up" ${i===0?'disabled':''} onclick="svMoveStep(${i},-1)">↑</button><button type="button" title="Move step down" aria-label="Move step ${i+1} down" ${i===draft.steps.length-1?'disabled':''} onclick="svMoveStep(${i},1)">↓</button></span><button class="sv-ib" title="Edit step" aria-label="Edit step ${i+1}" onclick="svOpenStep(${i})">${IC.edit}</button><button class="sv-ib del" title="Delete step" aria-label="Delete step ${i+1}" onclick="svDelStep(${i})">${IC.trash}</button></div>
+ </div>`;
+}
+function svFormHTML(){
+ let d=draft,add=d.mode==='add',E=d.errors;
+ let details=`<section class="sv-card sv-panel"><h2 class="sv-h"><span class="sv-num">1</span>Service details</h2>
+  <div class="sv-f${E.name?' err':''}"><label for="svName">Service name *</label><input id="svName" value="${esc(d.name)}" maxlength="120" placeholder="e.g. Student certification request" oninput="svSet('name',this)"><div class="sv-msg">${esc(E.name||'')}</div></div>
+  <div class="sv-f${E.description?' err':''}"><label for="svDesc">Description *</label><textarea id="svDesc" placeholder="Briefly describe what this service is for." oninput="svSet('description',this)">${esc(d.description)}</textarea><div class="sv-msg">${esc(E.description||'')}</div></div>
+  <div class="sv-f"><label for="svTags">Tags (optional)</label><input id="svTags" value="${esc(d.tags)}" placeholder="e.g. enrollment, scholarship, records" oninput="svSet('tags',this)"><div class="sv-hint sv-after">Separate tags with commas. Users can find this service by searching any tag.</div></div>
+ </section>`;
+ let reqs=`<section class="sv-card sv-panel"><h2 class="sv-h"><span class="sv-num">2</span>Requirements</h2>
+  ${add?'<p class="sv-hint">List the documents users should prepare before starting.</p>':''}
+  ${d.requirements.map((r,i)=>`<div class="sv-req${add?'':' bullet'}"><input id="rq${i}" value="${esc(r)}" placeholder="e.g. Valid government-issued ID" aria-label="Requirement ${i+1}" oninput="svSetReq(${i},this)" onkeydown="svReqKey(event,${i})"><button class="sv-ib del" title="Remove requirement" aria-label="Remove requirement ${i+1}" onclick="svDelReq(${i})">${IC.trash}</button></div>`).join('')}
+  <button class="sv-btn addb" onclick="svAddReq()">${IC.plus}Add requirement</button>
+ </section>`;
+ let steps=d.steps.map((st,i)=>st.open?svStepForm(st,i):svStepCard(st,i)).join('');
+ let wf=`<section class="sv-card sv-panel"><h2 class="sv-h"><span class="sv-num">3</span>Workflow sequence</h2>
+  <p class="sv-hint">Use the up/down arrows or drag completed steps to reorder. Each step includes an office and user instructions.</p>
+  ${E.steps?`<div class="sv-banner" tabindex="-1">${esc(E.steps)}</div>`:''}
+  <div>${steps||'<div class="sv-emptyrow">No workflow steps yet.</div>'}</div>
+  <button class="sv-btn addb" onclick="svAddStep()">${IC.plus}Add step</button>
+ </section>`;
+ return `<div class="sv">${svCrumb(true)}
+ <h1>${add?'Add service':'Service template configuration'}</h1>
+ <p class="sv-sub">${add?'Create a service and define the offices users need to visit.':'Configure service details, requirements, and the sequence of office visits.'}</p>
+ <div class="sv-form ${add?'add':'edit'}"><div class="sv-col">${details}${reqs}</div><div class="sv-col">${wf}</div></div>
+ <div class="sv-foot"><span class="note">${add?'* Required fields · New services start as drafts; publish them from the Actions column.':`Last updated ${fmtDate(d.updated)} by ${esc(d.updatedBy||'Administrator')}`}</span><div class="btns"><button class="sv-btn" onclick="renderServices()">Cancel</button><button class="sv-btn red" onclick="svSave()">${add?'Create service':'Save changes'}</button></div></div></div>`;
+}
+function svValidate(){
+ let d=draft,E={},name=d.name.trim();
+ if(!name)E.name='Service name is required.';
+ else if(db.services.some(s=>s.id!==d.id&&s.name.trim().toLowerCase()===name.toLowerCase()))E.name='A service with this name already exists.';
+ if(!d.description.trim())E.description='Description is required.';
+ d.steps=d.steps.filter(st=>st.title.trim()||st.officeId||st.description.trim());
+ d.steps.forEach(st=>{let bad=false,u='s_'+st.uid+'_';
+  if(!st.title.trim()){E[u+'title']='Step name is required.';bad=true}
+  if(!st.officeId||!db.offices.some(o=>o.id===st.officeId)){E[u+'officeId']='Choose an office.';bad=true}
+  if(!st.description.trim()){E[u+'description']='Step description is required.';bad=true}
+  if(bad)st.open=true});
+ if(d.status==='Published'&&!d.steps.length)E.steps='Add at least one workflow step before publishing.';
+ d.errors=E;return Object.keys(E).length===0;
+}
+async function svSave(){
+ if(!svValidate()){
+  if(draft.mode==='add'&&!draft.steps.length)draft.steps.push(newStep());
+  svRender();
+  let el=document.querySelector('.sv-f.err input,.sv-f.err textarea,.sv-f.err select')||document.querySelector('.sv-banner');
+  if(el){el.scrollIntoView({block:'center'});if(el.focus)el.focus({preventScroll:true})}
+  toast('Please fix the highlighted fields.');return;
+ }
+ let d=draft;
+ let isNew=d.mode==='add',id=d.id||newRecordId('SVC');
+ let steps=d.steps.map(st=>({id:st.id||newRecordId('ST'),title:st.title.trim(),description:st.description.trim(),officeId:st.officeId}));
+ let service={id,name:d.name.trim(),description:d.description.trim(),tags:normalizeTags(d.tags),requirements:d.requirements.map(r=>r.trim()).filter(Boolean),status:d.status,updated:todayISO(),steps};
+ try{
+  toast('Saving service to Firestore…');
+  await window.guideUFirestore.saveService(service,isNew);
+  db.services=[...db.services.filter(item=>item.id!==id),service];
+  draft=null;sv.page=1;renderServices();window.scrollTo(0,0);toast(isNew?'Service created.':'Service updated.');
+ }catch(error){reportFirestoreFailure('Saving service to Firestore',error)}
+}
+
+function filterTable(input,table){let q=document.getElementById(input).value.toLowerCase();document.querySelectorAll(`#${table} tbody tr`).forEach(r=>r.style.display=(r.innerText+' '+(r.dataset.tags||'')).toLowerCase().includes(q)?'':'none')}
+function renderOffices(){
+ let rows=db.offices.map(o=>`<tr data-tags="${esc(normalizeTags(o.tags).join(' '))}">
+  <td><div class="sv-name">${esc(o.name)}</div><div class="sv-desc">${esc(o.description)}</div></td>
+  <td>${esc(o.building||'—')}<div class="sv-desc">${esc(o.floor||'')}</div></td>
+  <td><span class="muted">Lat:</span> ${esc(o.latitude)}<br><span class="muted">Long:</span> ${esc(o.longitude)}</td>
+  <td>${o.photo?`<img src="${esc(o.photo)}" alt="${esc(o.name)} photo" style="width:64px;height:44px;object-fit:cover;border-radius:5px">`:'<span class="muted">No photo</span>'}</td>
+  <td><div class="sv-acts"><button class="sv-ib" title="Edit office" aria-label="Edit ${esc(o.name)}" onclick="officeModal('${esc(o.id)}')">${IC.edit}</button><button class="sv-ib del" title="Delete office" aria-label="Delete ${esc(o.name)}" onclick="deleteOffice('${esc(o.id)}')">${IC.trash}</button></div></td>
+ </tr>`).join('');
+ if(!window.guideUDataReady.offices)rows='<tr><td colspan="5" class="empty">Loading offices from Firestore…</td></tr>';
+ let empty=db.offices.length?'No offices match your search.':'No offices yet. Select Add Office to create the first one.';
+ document.getElementById('view').innerHTML=`<div class="sv">${svCrumb(false).replace('Services &amp; workflows','Office Management')}
+  <h1>Office Management</h1>
+  <p class="sv-sub">Maintain campus office details, geographic coordinates, and office photographs.</p>
+  <div class="sv-toolbar">
+   <div class="sv-search">${IC.search}<input id="officeSearch" type="search" placeholder="Search offices by name or tags" oninput="filterTable('officeSearch','officesTable')" aria-label="Search offices by name or tags"></div>
+   <button class="sv-btn red" style="margin-left:auto" onclick="officeModal()">${IC.plus}Add Office</button>
+  </div>
+  <div class="sv-card"><div class="sv-tw"><table id="officesTable" class="sv-table"><thead><tr><th>Office</th><th>Building / Floor</th><th>Coordinates</th><th>Photo</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="5" class="empty">${window.guideUDataReady.offices?empty:'Loading offices from Firestore…'}</td></tr>`}</tbody></table></div></div>
+ </div>`;
+}
+function officeModal(id){
+ let o=db.offices.find(x=>x.id===id);
+ let saving=false;
+ window.pendingPhoto=undefined;
+ modal(o?'Edit Office':'Add Office',`<div class="form-grid"><div class="field"><label>OFFICE NAME</label><input id="fName" value="${esc(o?.name||'')}"></div><div class="field"><label>BUILDING</label><input id="fBuilding" value="${esc(o?.building||'')}"></div><div class="field"><label>FLOOR / LEVEL</label><input id="fFloor" value="${esc(o?.floor||'')}"></div><div class="field"><label>LATITUDE</label><input id="fLat" type="number" step="any" value="${esc(o?.latitude??'')}" placeholder="13.6212"></div><div class="field"><label>LONGITUDE</label><input id="fLong" type="number" step="any" value="${esc(o?.longitude??'')}" placeholder="123.1948"></div><div class="field full"><label>OFFICE DESCRIPTION</label><textarea id="fDesc">${esc(o?.description||'')}</textarea></div><div class="field full"><label>TAGS (OPTIONAL)</label><input id="fTags" value="${esc(normalizeTags(o?.tags).join(', '))}" placeholder="e.g. enrollment, scholarship, records"><div class="muted" style="font-size:11px;margin-top:5px">Separate tags with commas. Users can find this office by searching any tag.</div></div><div class="field full"><label>OFFICE PHOTO</label><input id="fPhoto" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="previewPhoto(this)"><div id="photoArea">${o?.photo?`<img class="photo-preview" src="${esc(o.photo)}">`:''}</div><div id="photoUploadStatus" role="status" aria-live="polite" style="margin-top:8px;font-size:12px;color:#526174"></div><button type="button" class="btn btn-light btn-sm" onclick="removePhoto()">Remove current photo</button><div class="muted" style="font-size:11px;margin-top:5px">JPG, JPEG, PNG, or WEBP; maximum 5 MB.</div></div></div>`,async()=>{
+  let name=val('fName'),latitudeText=val('fLat'),longitudeText=val('fLong'),latitude=Number(latitudeText),longitude=Number(longitudeText);
+  if(!name)return toast('Office name is required.');
+  if(!latitudeText||!longitudeText)return toast('Latitude and longitude are required.');
+  if(!Number.isFinite(latitude)||latitude < -90||latitude > 90)return toast('Enter a valid latitude between -90 and 90.');
+  if(!Number.isFinite(longitude)||longitude < -180||longitude > 180)return toast('Enter a valid longitude between -180 and 180.');
+  if(saving)return;
+  let isNew=!o,officeId=o?.id||newRecordId('OFF');
+  let data={id:officeId,name,building:val('fBuilding'),floor:val('fFloor'),latitude,longitude,description:val('fDesc'),tags:normalizeTags(val('fTags')),photo:o?.photo||'',photoPublicId:o?.photoPublicId||''};
+  saving=true;
+  const saveButton=document.querySelector('#modalRoot .modal-foot .btn-primary');
+  if(saveButton){saveButton.disabled=true;saveButton.textContent='Saving…'}
+  const status=document.getElementById('photoUploadStatus');
+  if(status){status.style.color='#526174';status.textContent=window.pendingPhoto instanceof File?'Requesting secure Cloudinary upload signature…':window.pendingPhoto===null&&o?.photoPublicId?'Saving office and removing Cloudinary photo…':'Saving office…'}
+  try{
+  const result=await window.guideUFirestore.saveOffice(data,{isNew,photoFile:window.pendingPhoto instanceof Blob?window.pendingPhoto:null,removePhoto:window.pendingPhoto===null,onPhotoProgress:progress=>{const target=document.getElementById('photoUploadStatus');if(target)target.textContent=progress.state==='signing'?'Requesting secure upload signature…':progress.state==='deleting'?'Deleting office photo from Cloudinary…':progress.state==='complete'?'Image uploaded. Saving office to Firestore…':'Uploading signed image to Cloudinary…'}});
+   db.offices=[...db.offices.filter(item=>item.id!==officeId),result.office];
+   closeModal();renderOffices();
+   if(result.photoCleanupWarning){
+   toast(`Office saved, but photo cleanup failed: ${result.photoCleanupWarning}`,10000);
+   }else{
+    toast(isNew?'Office saved.':'Office updated.');
+   }
+  }catch(error){
+   const code=error?.code||'unknown',message=error?.message||String(error);
+   const target=document.getElementById('photoUploadStatus');
+   if(target){target.style.color='#b42318';target.textContent=`Save failed [${code}]: ${message}`}
+   reportFirestoreFailure('Saving office photo or details',error)
+  }finally{
+   saving=false;
+   if(saveButton&&saveButton.isConnected){saveButton.disabled=false;saveButton.textContent='Save changes'}
+  }
+ });
+}
+function previewPhoto(inp){
+ let file=inp.files[0];if(!file)return;
+ if(file.size>5*1024*1024){toast('Office photos must be 5 MB or smaller.');inp.value='';return}
+ let extensionOK=/\.(jpe?g|png|webp)$/i.test(file.name),typeOK=['image/jpeg','image/png','image/webp'].includes(file.type.toLowerCase());
+ if(!typeOK&&!(extensionOK&&!file.type)){toast('Choose a JPG, JPEG, PNG, or WEBP image.');inp.value='';return}
+ if(window.pendingPhotoUrl)URL.revokeObjectURL(window.pendingPhotoUrl);
+ window.pendingPhoto=file;window.pendingPhotoUrl=URL.createObjectURL(file);
+ document.getElementById('photoArea').innerHTML=`<img class="photo-preview" src="${window.pendingPhotoUrl}">`;
+ const status=document.getElementById('photoUploadStatus');
+ if(status){status.style.color='#526174';status.textContent=`Selected ${file.name} (${(file.size/1024).toFixed(0)} KB).`}
+}
+function removePhoto(){if(window.pendingPhotoUrl)URL.revokeObjectURL(window.pendingPhotoUrl);window.pendingPhotoUrl=null;window.pendingPhoto=null;document.getElementById('photoArea').innerHTML='<span class="muted" style="font-size:11px">Photo will be removed when saved.</span>';const status=document.getElementById('photoUploadStatus');if(status)status.textContent=''}
+async function deleteOffice(id){
+ if(db.services.some(s=>s.steps.some(st=>st.officeId===id))){toast('This office is assigned to service steps. Reassign or remove those steps before deleting it.');return}
+ if(!confirm('Delete this office?'))return;
+ try{toast('Deleting office from Firestore…',10000);const result=await window.guideUFirestore.deleteOffice(id);db.offices=db.offices.filter(x=>x.id!==id);renderOffices();toast(result.photoCleanupWarning?`Office deleted, but photo cleanup failed: ${result.photoCleanupWarning}`:'Office deleted.')}
+ catch(error){reportFirestoreFailure('Deleting office from Firestore',error)}
+}
+let appSettingsTab='about';
+const DEFAULT_PRIVACY_NOTICE=`Data controller: [Institution / responsible entity]
+Effective date: [Date]
+
+1. Information We Collect
+GuideU collects the following information for the purposes described below:
+• Account information: your email address and account credentials used to create and manage your account.
+• Location information: when you permit access, your location helps identify your starting point and calculate walking routes.
+• Service and navigation records: services accessed, offices visited, arrival confirmations, and travel duration.
+[Confirm the precise data fields, collection triggers, and whether location information is stored.]
+
+2. How Information Is Used
+Your information supports app functionality and authorized research, with access restricted to authorized personnel.
+[Confirm the specific research purposes and authorized roles.]
+
+3. Location Information
+Location access is optional and is requested through Android device permissions. When permitted, GuideU uses location to identify a starting point and calculate walking routes.
+[Confirm whether location is stored or transmitted, including applicable services and collection triggers.]
+
+4. Service and Navigation Records
+GuideU records services accessed, offices visited, arrival confirmations, and travel duration.
+[Confirm the precise record fields and how long each record is retained.]
+
+5. Sharing and Access
+[Confirm whether personal information is shared with any institution, service provider, researcher, or other recipient.]
+
+6. Storage, Retention, and Protection
+[Confirm where information is stored, the applicable retention periods, and the safeguards used to protect it.]
+
+7. Your Privacy Rights
+You may exercise your rights as a data subject under the Data Privacy Act of 2012.
+Participation in the study is voluntary. You may decline or withdraw at any time without penalty or negative consequences.
+[Add verified contact details and instructions for exercising privacy rights.]`;
+let privacyNoticeState={content:'',activeContent:'',activeVersion:'',activeIsDraft:false,loading:false,loaded:false,error:'',busy:false};
+
+function renderAppSettings(){
+ const general=window.appGeneralSettings||{};
+ const map=window.appMapSettings||{};
+ const tabs=[
+  ['about','About'],
+  ['map','Map'],
+  ['developers','Developers'],
+  ['privacy','Privacy Notice']
+ ];
+ let body='';
+ if(appSettingsTab==='about'){
+  const defaultFeatures=['GPS-assisted campus navigation','Step-by-step office mapping','Office visual references'];
+  body=`<div class="sv-card sv-panel">
+   <h2 class="sv-h"><span class="sv-num">1</span>About GuideU content</h2>
+   <div class="form-grid">
+    <div class="field"><label for="appSchoolName">University name *</label><input id="appSchoolName" value="${esc(general.schoolName||'University of Nueva Caceres')}" maxlength="120"></div>
+    <div class="field"><label for="appDevelopedAs">Developed as *</label><input id="appDevelopedAs" value="${esc(general.developedAs||'Undergraduate Thesis Project')}" maxlength="160"></div>
+    <div class="field"><label for="appVersion">Version *</label><input id="appVersion" value="${esc(general.version||'1.0.0')}" maxlength="40"></div>
+   </div>
+   <div class="field"><label for="appDescription">What is GuideU? *</label><textarea id="appDescription" rows="5" placeholder="Describe GuideU">${esc(general.description||'GuideU is a GPS-enabled campus directory designed to help students and stakeholders locate university offices and navigate academic services with ease.')}</textarea></div>
+   <div class="field"><label for="appFeatures">Key Features * <span class="muted">(one feature per line)</span></label><textarea id="appFeatures" rows="5" placeholder="Enter one feature per line">${esc((Array.isArray(general.features)&&general.features.length?general.features:defaultFeatures).join('\n'))}</textarea></div>
+   <div class="sv-foot" style="padding:18px 0 0"><span class="note">University name appears only in the Process Overview header. Other fields populate About GuideU.</span><button class="sv-btn red" onclick="saveAppGeneral()">Save About settings</button></div>
+  </div>`;
+ }else if(appSettingsTab==='map'){
+  body=`<div class="sv-card sv-panel">
+   <h2 class="sv-h"><span class="sv-num">2</span>Map configuration</h2>
+   <div class="form-grid">
+    <div class="field"><label for="appLatitude">Starting latitude *</label><input id="appLatitude" type="number" min="-90" max="90" step="any" value="${esc(map.latitude ?? 13.6212)}"></div>
+    <div class="field"><label for="appLongitude">Starting longitude *</label><input id="appLongitude" type="number" min="-180" max="180" step="any" value="${esc(map.longitude ?? 123.1948)}"></div>
+    <div class="field"><label for="appZoom">Default zoom level *</label><input id="appZoom" type="number" min="0" max="22" step="1" value="${esc(map.zoom ?? 16)}"></div>
+   </div>
+   <div class="sv-foot" style="padding:18px 0 0"><span class="note">Stored in <code>appSettings/map</code></span><button class="sv-btn red" onclick="saveAppMap()">Save map settings</button></div>
+  </div>`;
+ }else if(appSettingsTab==='developers'){
+  body=appDevelopersTable();
+ }else if(appSettingsTab==='privacy'){
+  const content=privacyNoticeState.loaded?privacyNoticeState.content:DEFAULT_PRIVACY_NOTICE;
+  const activeVersion=privacyNoticeState.activeVersion||'No published notice';
+  body=`<div class="sv-card sv-panel">
+   <h2 class="sv-h"><span class="sv-num">4</span>Privacy notice editor</h2>
+   <p class="sv-desc">Edit the plain-text notice below. Saving updates only the private draft; users continue to see the currently published notice until you publish.</p>
+   ${privacyNoticeState.error?`<div class="sv-note-card"><b>Unable to load saved notice</b><p>${esc(privacyNoticeState.error)} Saving and publishing are disabled until the saved notice is loaded successfully.</p></div>`:''}
+   <div class="sv-note-card"><b>Active notice: ${esc(activeVersion)}</b><p>${privacyNoticeState.activeIsDraft?'This active notice still contains draft wording or placeholders.':'Publishing a new version requires every user to accept it again.'}</p></div>
+   <div class="field"><label for="privacyNoticeContent">Privacy notice text <span class="muted">(plain text, maximum 20,000 characters)</span></label><textarea id="privacyNoticeContent" rows="22" maxlength="20000" oninput="updatePrivacyNoticeLength()" ${!privacyNoticeState.loaded||privacyNoticeState.loading?'disabled':''}>${esc(content)}</textarea><div class="sv-foot"><span id="privacyNoticeLength" class="note">${content.length.toLocaleString()} / 20,000 characters</span><span id="privacyNoticeDraftWarning" class="note">${/\[[^\]]+\]|\bDRAFT\b/i.test(content)?'Draft warning will remain visible in the app until placeholders and DRAFT wording are removed.':''}</span></div></div>
+   <div class="sv-foot" style="padding:18px 0 0"><span class="note">${privacyNoticeState.loading?'Loading saved privacy notice…':privacyNoticeState.busy?'Saving privacy notice…':'Draft changes are private until published.'}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="privacyNoticeReloadButton" class="sv-btn" onclick="loadPrivacyNoticeForEditor(true)" ${privacyNoticeState.loading||privacyNoticeState.busy?'disabled':''}>Reload</button><button id="privacyNoticeSaveButton" class="sv-btn" onclick="savePrivacyNoticeDraftFromEditor()" ${!privacyNoticeState.loaded||privacyNoticeState.loading||privacyNoticeState.busy?'disabled':''}>Save draft</button><button id="privacyNoticePublishButton" class="sv-btn red" onclick="publishPrivacyNoticeFromEditor()" ${!privacyNoticeState.loaded||privacyNoticeState.loading||privacyNoticeState.busy?'disabled':''}>Publish notice</button></div></div>
+  </div>`;
+ }
+ document.getElementById('view').innerHTML=`<div class="sv">
+  <h1>App Settings</h1><p class="sv-sub">Manage configurable GuideU application content and map settings.</p>
+  <div class="sv-toolbar">${tabs.map(([id,label])=>`<button class="sv-btn ${appSettingsTab===id?'red':''}" onclick="switchAppSettingsTab('${id}')">${label}</button>`).join('')}</div>
+  ${body}
+ </div>`;
+ if(appSettingsTab==='privacy'&&!privacyNoticeState.loaded&&!privacyNoticeState.loading&&!privacyNoticeState.error)loadPrivacyNoticeForEditor();
+}
+function switchAppSettingsTab(tab){appSettingsTab=tab;renderAppSettings()}
+async function loadPrivacyNoticeForEditor(force=false){
+ if(privacyNoticeState.loading||(!force&&privacyNoticeState.loaded))return;
+ privacyNoticeState.loading=true;privacyNoticeState.error='';renderAppSettings();
+ try{
+  const result=await window.guideUFirestore.loadPrivacyNotice();
+  const draft=result.draft,active=result.active;
+  privacyNoticeState.content=typeof draft?.content==='string'?draft.content:typeof active?.content==='string'?active.content:DEFAULT_PRIVACY_NOTICE;
+  privacyNoticeState.activeContent=typeof active?.content==='string'?active.content:'';
+  privacyNoticeState.activeVersion=typeof active?.version==='string'?active.version:'';
+  privacyNoticeState.activeIsDraft=active?.isDraft===true;
+  privacyNoticeState.loaded=true;
+ }catch(error){
+  privacyNoticeState.error=`${error?.code||'unknown'}: ${error?.message||String(error)}`;
+ }finally{
+  privacyNoticeState.loading=false;
+  if(currentPage==='appsettings'&&appSettingsTab==='privacy')renderAppSettings();
+ }
+}
+function updatePrivacyNoticeLength(){
+ const field=document.getElementById('privacyNoticeContent');
+ const length=document.getElementById('privacyNoticeLength');
+ const warning=document.getElementById('privacyNoticeDraftWarning');
+ if(length)length.textContent=`${field.value.length.toLocaleString()} / 20,000 characters`;
+ if(warning)warning.textContent=/\[[^\]]+\]|\bDRAFT\b/i.test(field.value)?'Draft warning will remain visible in the app until placeholders and DRAFT wording are removed.':'No draft placeholders or DRAFT wording detected.';
+}
+function setPrivacyNoticeEditorBusy(busy,action=''){
+ privacyNoticeState.busy=busy;
+ const reloadButton=document.getElementById('privacyNoticeReloadButton');
+ const saveButton=document.getElementById('privacyNoticeSaveButton');
+ const publishButton=document.getElementById('privacyNoticePublishButton');
+ if(reloadButton)reloadButton.disabled=busy||privacyNoticeState.loading;
+ if(saveButton){saveButton.disabled=busy||!privacyNoticeState.loaded||privacyNoticeState.loading;saveButton.textContent=busy&&action==='save'?'Saving…':'Save draft'}
+ if(publishButton){publishButton.disabled=busy||!privacyNoticeState.loaded||privacyNoticeState.loading;publishButton.textContent=busy&&action==='publish'?'Publishing…':'Publish notice'}
+}
+async function savePrivacyNoticeDraftFromEditor(){
+ if(privacyNoticeState.busy)return;
+ const content=document.getElementById('privacyNoticeContent')?.value||'';
+ if(!content.trim()){toast('Privacy notice text is required.');return}
+ if(content.length>20000){toast('Privacy notice text must be 20,000 characters or fewer.');return}
+ privacyNoticeState.content=content;
+ setPrivacyNoticeEditorBusy(true,'save');
+ try{
+  await window.guideUFirestore.savePrivacyNoticeDraft(content);
+  toast('Privacy notice draft saved. The active notice is unchanged.');
+ }catch(error){reportFirestoreFailure('Saving privacy notice draft',error)}
+ finally{setPrivacyNoticeEditorBusy(false)}
+}
+async function publishPrivacyNoticeFromEditor(){
+ if(privacyNoticeState.busy)return;
+ const content=document.getElementById('privacyNoticeContent')?.value||'';
+ if(!content.trim()){toast('Privacy notice text is required.');return}
+ if(content.length>20000){toast('Privacy notice text must be 20,000 characters or fewer.');return}
+ if(!await confirmPrivacyNoticePublish())return;
+ privacyNoticeState.content=content;
+ setPrivacyNoticeEditorBusy(true,'publish');
+ try{
+  const result=await window.guideUFirestore.publishPrivacyNotice(content);
+  privacyNoticeState.content=content;
+  privacyNoticeState.activeContent=content;
+  privacyNoticeState.activeVersion=result.version;
+  privacyNoticeState.activeIsDraft=result.isDraft;
+  privacyAcknowledgments={};
+  privacyAcknowledgmentsLoadedAt=0;
+  renderAppSettings();
+  toast(`Privacy notice published as ${result.version}. All users must accept it again.`);
+ }catch(error){reportFirestoreFailure('Publishing privacy notice',error)}
+ finally{setPrivacyNoticeEditorBusy(false)}
+}
+function confirmPrivacyNoticePublish(){
+ return new Promise(resolve=>{
+  window.resolvePrivacyNoticePublish=confirmed=>{
+   closeModal();
+   resolve(confirmed);
+   delete window.resolvePrivacyNoticePublish;
+  };
+  document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop"><div class="modal" style="width:min(480px,100%)" role="dialog" aria-modal="true" aria-labelledby="publishPrivacyNoticeTitle"><div class="modal-head"><h2 id="publishPrivacyNoticeTitle">Publish new privacy notice?</h2><button class="btn btn-light btn-sm" aria-label="Close dialog" onclick="resolvePrivacyNoticePublish(false)">✕</button></div><div class="modal-body"><div style="display:flex;gap:12px;align-items:flex-start"><div style="width:38px;height:38px;flex:none;border-radius:9px;background:#fff0f2;color:var(--red);display:grid;place-items:center;font-size:19px;font-weight:700" aria-hidden="true">!</div><div><p style="margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink)">This will create a new notice version.</p><p style="margin:0;font-size:13px;line-height:1.6;color:#4a4e58">All users will need to review and accept it before continuing to use GuideU.</p></div></div></div><div class="modal-foot"><button class="btn btn-light" onclick="resolvePrivacyNoticePublish(false)">Cancel</button><button class="btn btn-primary" onclick="resolvePrivacyNoticePublish(true)">Publish notice</button></div></div></div>`;
+ });
+}
+async function saveAppGeneral(){
+ const schoolName=val('appSchoolName');
+ if(!schoolName){toast('School name is required.');return}
+ const description=val('appDescription');
+ const developedAs=val('appDevelopedAs');
+ const version=val('appVersion');
+ const features=document.getElementById('appFeatures').value.split(/\r?\n/).map(feature=>feature.trim()).filter(Boolean);
+ if(!description||!developedAs||!version||!features.length){toast('Complete the About description, at least one key feature, developed as, and version.');return}
+ try{
+  toast('Saving general app settings…');
+  await window.guideUFirestore.saveAppGeneral({schoolName,description,features,developedAs,version});
+  toast('About GuideU settings saved.');
+ }catch(error){reportFirestoreFailure('Saving general app settings',error)}
+}
+async function saveAppMap(){
+ const latitude=val('appLatitude'),longitude=val('appLongitude'),zoom=val('appZoom');
+ if(!latitude||!longitude||!zoom){toast('Latitude, longitude, and zoom are required.');return}
+ try{
+  toast('Saving map configuration…');
+  await window.guideUFirestore.saveAppMap({latitude,longitude,zoom});
+  toast('Map configuration saved.');
+ }catch(error){reportFirestoreFailure('Saving map configuration',error)}
+}
+function appDevelopersTable(){
+ const rows=(window.appDevelopers||[]).map((item,index)=>`<tr>
+  <td>${item.photo?`<img src="${esc(item.photo)}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:8px">`:'<span class="muted">No photo</span>'}</td>
+  <td><div class="sv-name">${esc(item.name)}</div></td>
+  <td>${esc(item.position||item.description||'—')}<div class="sv-desc">${esc(item.affiliation||item.school||'University of Nueva Caceres')}</div></td>
+  <td><div class="sv-acts"><button class="sv-ib" title="Edit" onclick="developerModal('${esc(item.id)}')">${IC.edit}</button><button class="sv-ib del" title="Delete" onclick="deleteDeveloper('${esc(item.id)}')">${IC.trash}</button></div></td>
+ </tr>`).join('');
+ return `<div class="sv-toolbar"><button class="sv-btn red" style="margin-left:auto" onclick="developerModal()">${IC.plus}Add developer</button></div>
+ <div class="sv-card"><div class="sv-tw"><table class="sv-table"><thead><tr><th>Photo</th><th>Developer name</th><th>Role / Affiliation</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="4" class="empty">${window.guideUDataReady.developers?'No developers yet.':'Loading developers…'}</td></tr>`}</tbody></table></div></div>`;
+}
+function developerModal(id=''){
+ const item=(window.appDevelopers||[]).find(x=>x.id===id)||{name:'',position:'',affiliation:'University of Nueva Caceres',description:'',photo:'',photoPublicId:'',order:((window.appDevelopers||[]).length)};
+ modal(id?'Edit developer':'Add developer',`<div class="form-grid">
+  <div class="field"><label for="developerName">Full name *</label><input id="developerName" value="${esc(item.name)}"></div>
+  <div class="field"><label for="developerPosition">Role / year and course *</label><input id="developerPosition" value="${esc(item.position||item.description||'')}" placeholder="e.g. 4th Year Computer Engineering Student"></div>
+  <div class="field"><label for="developerAffiliation">Affiliation *</label><input id="developerAffiliation" value="${esc(item.affiliation||item.school||'University of Nueva Caceres')}"></div>
+  <div class="field"><label for="developerPhoto">Profile photo</label><input id="developerPhoto" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewAppImage(this,'developerPhotoPreview')"><div id="developerPhotoPreview">${item.photo?`<img src="${esc(item.photo)}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px;margin-top:8px">`:'<span class="muted">No photo selected</span>'}</div></div>
+ </div>`,()=>saveDeveloper(id,item));
+}
+function previewAppImage(input,previewId){
+ const file=input.files?.[0];if(!file)return;
+ window.pendingAppImageFile=file;
+ const preview=document.getElementById(previewId);
+ if(preview)preview.innerHTML=`<img src="${esc(URL.createObjectURL(file))}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px;margin-top:8px">`;
+}
+async function saveDeveloper(id,previous){
+ const name=val('developerName');
+ if(!name){toast('Developer name is required.');return}
+ const position=val('developerPosition');
+ if(!position){toast('Role / year and course is required.');return}
+ const affiliation=val('developerAffiliation');
+ if(!affiliation){toast('Affiliation is required.');return}
+ const saveButton=document.querySelector('#modalRoot .modal-foot .btn-primary');
+ if(saveButton){saveButton.disabled=true;saveButton.textContent='Saving…'}
+ try{
+  let photo=previous.photo||'',photoPublicId=previous.photoPublicId||'';
+  if(window.pendingAppImageFile){
+   const uploaded=await window.guideUFirestore.uploadAppContentImage(window.pendingAppImageFile,p=>toast(p.state==='signing'?'Signing image upload…':p.state==='uploading'?'Uploading image…':''));
+   photo=uploaded.url;photoPublicId=uploaded.publicId;
+  }
+  const recordId=id||newRecordId('DEV');
+  const existingDevelopers=window.appDevelopers||[];
+  const order=id
+   ? Number(previous.order ?? existingDevelopers.findIndex(developer=>developer.id===id))
+   : existingDevelopers.length;
+  await window.guideUFirestore.saveDeveloper({id:recordId,name,position,affiliation,description:position,order,photo,photoPublicId});
+  if(window.pendingAppImageFile&&previous.photoPublicId&&previous.photoPublicId!==photoPublicId)await window.guideUFirestore.deleteAppContentImage(previous.photoPublicId).catch(()=>{});
+  window.pendingAppImageFile=undefined;closeModal();toast(id?'Developer updated.':'Developer added.');
+ }catch(error){reportFirestoreFailure('Saving developer',error)}
+ finally{if(saveButton&&saveButton.isConnected){saveButton.disabled=false;saveButton.textContent='Save changes'}}
+}
+function deleteDeveloper(id){
+ const item=(window.appDevelopers||[]).find(x=>x.id===id);if(!item)return;
+ confirmBox('Delete developer?',`<b>${esc(item.name)}</b> will be removed from GuideU.`,`Delete developer`,async()=>{
+  try{await window.guideUFirestore.deleteDeveloper(id);if(item.photoPublicId)await window.guideUFirestore.deleteAppContentImage(item.photoPublicId).catch(()=>{});closeModal();toast('Developer deleted.')}catch(error){reportFirestoreFailure('Deleting developer',error)}
+ });
+}
+function appAboutTable(){
+ const rows=(window.appAboutSections||[]).map((item,index)=>`<tr>
+  <td><div class="sv-name">${esc(item.title)}</div></td><td>${esc(item.content||'—')}</td><td>${item.image?`<img src="${esc(item.image)}" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:5px">`:'<span class="muted">No image</span>'}</td>
+  <td>${item.active?'Active':'Inactive'}</td><td>${esc(item.order ?? index)}</td>
+  <td><div class="sv-acts"><button class="sv-ib" title="Edit" onclick="aboutModal('${esc(item.id)}')">${IC.edit}</button><button class="sv-ib del" title="Delete" onclick="deleteAboutSection('${esc(item.id)}')">${IC.trash}</button></div></td>
+ </tr>`).join('');
+ return `<div class="sv-toolbar"><button class="sv-btn red" style="margin-left:auto" onclick="aboutModal()">${IC.plus}Add About section</button></div>
+ <div class="sv-card"><div class="sv-tw"><table class="sv-table"><thead><tr><th>Title</th><th>Content</th><th>Image</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">${window.guideUDataReady.aboutSections?'No About sections yet.':'Loading About sections…'}</td></tr>`}</tbody></table></div></div>`;
+}
+function aboutModal(id=''){
+ const item=(window.appAboutSections||[]).find(x=>x.id===id)||{title:'',content:'',image:'',imagePublicId:'',active:true,order:(window.appAboutSections||[]).length};
+ modal(id?'Edit About section':'Add About section',`<div class="form-grid">
+  <div class="field"><label for="aboutTitle">Section title *</label><input id="aboutTitle" value="${esc(item.title)}"></div>
+  <div class="field"><label for="aboutOrder">Display order *</label><input id="aboutOrder" type="number" min="0" step="1" value="${esc(item.order ?? 0)}"></div>
+  <div class="field"><label for="aboutActive">Visibility</label><select id="aboutActive"><option value="true"${item.active?' selected':''}>Active</option><option value="false"${!item.active?' selected':''}>Inactive</option></select></div>
+  <div class="field"><label for="aboutImage">Optional image</label><input id="aboutImage" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewAppImage(this,'aboutImagePreview')"><div id="aboutImagePreview">${item.image?`<img src="${esc(item.image)}" alt="" style="max-width:180px;max-height:120px;object-fit:cover;border-radius:8px;margin-top:8px">`:'<span class="muted">No image selected</span>'}</div></div>
+ </div><div class="field"><label for="aboutContent">Description / content *</label><textarea id="aboutContent" rows="6">${esc(item.content||'')}</textarea></div>`,()=>saveAboutSection(id,item));
+}
+async function saveAboutSection(id,previous){
+ const title=val('aboutTitle'),content=val('aboutContent'),order=val('aboutOrder');
+ if(!title||!content){toast('Section title and content are required.');return}
+ if(order===''){toast('Display order is required.');return}
+ try{
+  let image=previous.image||'',imagePublicId=previous.imagePublicId||'';
+  if(window.pendingAppImageFile){
+   const uploaded=await window.guideUFirestore.uploadAppContentImage(window.pendingAppImageFile);
+   image=uploaded.url;imagePublicId=uploaded.publicId;
+  }
+  const recordId=id||newRecordId('ABOUT');
+  await window.guideUFirestore.saveAboutSection({id:recordId,title,content,image,imagePublicId,active:document.getElementById('aboutActive').value==='true',order:Number(order)});
+  if(window.pendingAppImageFile&&previous.imagePublicId&&previous.imagePublicId!==imagePublicId)await window.guideUFirestore.deleteAppContentImage(previous.imagePublicId).catch(()=>{});
+  window.pendingAppImageFile=undefined;closeModal();toast(id?'About section updated.':'About section added.');
+ }catch(error){reportFirestoreFailure('Saving About section',error)}
+}
+function deleteAboutSection(id){
+ const item=(window.appAboutSections||[]).find(x=>x.id===id);if(!item)return;
+ confirmBox('Delete About section?',`<b>${esc(item.title)}</b> will be removed.`,`Delete section`,async()=>{
+  try{await window.guideUFirestore.deleteAboutSection(id);if(item.imagePublicId)await window.guideUFirestore.deleteAppContentImage(item.imagePublicId).catch(()=>{});closeModal();toast('About section deleted.')}catch(error){reportFirestoreFailure('Deleting About section',error)}
+ });
+}
+function appProfileTable(){
+ const rows=(window.appProfileSections||[]).map((item,index)=>`<tr>
+  <td>${esc(item.icon||'info')}</td><td><div class="sv-name">${esc(item.title)}</div><div class="sv-desc">${esc(item.description||'')}</div></td><td>${esc(item.content||'—')}</td>
+  <td>${item.active?'Active':'Inactive'}</td><td>${esc(item.order ?? index)}</td>
+  <td><div class="sv-acts">${item.builtIn?'<span class="muted">Managed in app</span>':`<button class="sv-ib" title="Edit" onclick="profileSectionModal('${esc(item.id)}')">${IC.edit}</button><button class="sv-ib del" title="Delete" onclick="deleteProfileSection('${esc(item.id)}')">${IC.trash}</button>`}</div></td>
+ </tr>`).join('');
+ return `<div class="sv-toolbar"><button class="sv-btn red" style="margin-left:auto" onclick="profileSectionModal()">${IC.plus}Add Profile section</button></div>
+ <div class="sv-card"><div class="sv-tw"><table class="sv-table"><thead><tr><th>Icon</th><th>Title</th><th>Content</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">${window.guideUDataReady.profileSections?'No custom Profile sections yet.':'Loading Profile sections…'}</td></tr>`}</tbody></table></div></div>`;
+}
+function profileSectionModal(id=''){
+ const item=(window.appProfileSections||[]).find(x=>x.id===id)||{title:'',icon:'info',description:'',content:'',active:true,order:(window.appProfileSections||[]).length,builtIn:false};
+ if(item.builtIn){toast('Essential app sections cannot be edited as custom content.');return}
+ modal(id?'Edit Profile section':'Add Profile section',`<div class="form-grid">
+  <div class="field"><label for="profileTitle">Section title *</label><input id="profileTitle" value="${esc(item.title)}"></div>
+  <div class="field"><label for="profileIcon">Icon</label><select id="profileIcon">${['info','privacy','terms','faq','contact','school','person','help'].map(icon=>`<option value="${icon}"${item.icon===icon?' selected':''}>${icon}</option>`).join('')}</select></div>
+  <div class="field"><label for="profileOrder">Display order *</label><input id="profileOrder" type="number" min="0" step="1" value="${esc(item.order ?? 0)}"></div>
+  <div class="field"><label for="profileActive">Status</label><select id="profileActive"><option value="true"${item.active?' selected':''}>Active</option><option value="false"${!item.active?' selected':''}>Inactive</option></select></div>
+ </div><div class="field"><label for="profileDescription">Short description</label><input id="profileDescription" value="${esc(item.description||'')}"></div><div class="field"><label for="profileContent">Content *</label><textarea id="profileContent" rows="7">${esc(item.content||'')}</textarea></div>`,()=>saveProfileSection(id));
+}
+async function saveProfileSection(id){
+ const title=val('profileTitle'),content=val('profileContent'),order=val('profileOrder');
+ if(!title||!content){toast('Profile section title and content are required.');return}
+ if(order===''){toast('Display order is required.');return}
+ try{
+  const recordId=id||newRecordId('PROFILE');
+  await window.guideUFirestore.saveProfileSection({id:recordId,title,icon:document.getElementById('profileIcon').value,description:val('profileDescription'),content,active:document.getElementById('profileActive').value==='true',order:Number(order)});
+  closeModal();toast(id?'Profile section updated.':'Profile section added.');
+ }catch(error){reportFirestoreFailure('Saving Profile section',error)}
+}
+function deleteProfileSection(id){
+ const item=(window.appProfileSections||[]).find(x=>x.id===id);if(!item||item.builtIn)return;
+ confirmBox('Delete Profile section?',`<b>${esc(item.title)}</b> will be removed from the Profile page.`,`Delete section`,async()=>{
+  try{await window.guideUFirestore.deleteProfileSection(id);closeModal();toast('Profile section deleted.')}catch(error){reportFirestoreFailure('Deleting Profile section',error)}
+ });
+}
+
+let feedbackStatusFilter='All';
+let feedbackSearch='';
+let feedbackDeleteRunning=false;
+
+function renderFeedback(){
+ const feedback=window.appUserFeedback||[];
+ const rows=feedback
+  .filter(item=>{
+   if(feedbackStatusFilter!=='All' && String(item.status||'New')!==feedbackStatusFilter)return false;
+   if(feedbackSearch){
+    const haystack=[item.name,item.email,item.subject,item.category,item.message,item.feedback,item.content,item.reply,item.adminReply,item.response]
+     .map(value=>String(value||'')).join(' ').toLowerCase();
+    if(!haystack.includes(feedbackSearch.toLower()))return false;
+   }
+   return true;
+  })
+  .map(item=>{
+   const name=item.name||item.userName||item.displayName||item.email||item.userId||'Anonymous';
+   const message=item.message||item.feedback||item.content||item.description||'';
+   const reply=item.reply||item.adminReply||item.response||'';
+   const subject=item.subject||item.category||'User feedback';
+   const date=fmtFirebaseDate(item.createdAt||item.submittedAt||item.updatedAt||'',true);
+   const status=String(item.status||'New');
+   return `<tr>
+    <td><b>${esc(name)}</b><div class="sv-desc">${esc(item.email||item.userId||'')}</div></td>
+    <td><div class="sv-name">${esc(subject)}</div><div class="sv-desc">${esc(message)}</div></td>
+    <td><div class="sv-desc">${reply?esc(reply):'<span class="muted">No reply yet</span>'}</div></td>
+    <td><div class="sv-select feedback-status"><select aria-label="Change feedback status" onchange="setFeedbackStatus('${esc(item.id)}',this.value)">
+      ${['New','In Review','Resolved'].map(option=>`<option value="${option}"${status===option?' selected':''}>${option}</option>`).join('')}
+    </select></div></td>
+    <td class="muted">${esc(date)}</td>
+    <td><div class="sv-acts"><button class="sv-btn sv-btn-sm" title="Reply" aria-label="Reply to feedback" onclick="replyToFeedback('${esc(item.id)}')">Reply</button><button class="sv-ib del" title="Delete" aria-label="Delete feedback" onclick="deleteFeedback('${esc(item.id)}')">${IC.trash}</button></div></td>
+   </tr>`;
+  }).join('');
+ document.getElementById('view').innerHTML=`<div class="sv">
+  <h1>User Feedback &amp; Concerns</h1>
+  <p class="sv-sub">Review feedback, reports, and concerns submitted by GuideU app users.</p>
+  <div class="sv-toolbar">
+   <div class="sv-search">${IC.search}<input type="search" placeholder="Search feedback" value="${esc(feedbackSearch)}" oninput="feedbackSearch=this.value;renderFeedback()" aria-label="Search feedback"></div>
+   <div class="sv-select">${IC.chev}<select onchange="feedbackStatusFilter=this.value;renderFeedback()" aria-label="Filter feedback status">
+    ${['All','New','In Review','Resolved'].map(value=>`<option value="${value}"${feedbackStatusFilter===value?' selected':''}>${value}</option>`).join('')}
+   </select></div>
+   <button class="sv-btn red feedback-delete-all" onclick="deleteAllFeedback()" ${!window.guideUDataReady.feedback||!feedback.length||feedbackDeleteRunning?'disabled':''}>${IC.trash}Delete all (${feedback.length})</button>
+  </div>
+  <div class="sv-card"><div class="sv-tw"><table class="sv-table"><thead><tr><th>User</th><th>Feedback</th><th>Admin reply</th><th>Status</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">${window.guideUDataReady.feedback?'No feedback or concerns match the selected filters.':'Loading feedback…'}</td></tr>`}</tbody></table></div></div>
+ </div>`;
+}
+function replyToFeedback(id){
+ const item=(window.appUserFeedback||[]).find(entry=>entry.id===id);
+ if(!item)return;
+ const name=item.name||item.userName||item.displayName||item.email||item.userId||'User';
+ const existingReply=item.reply||item.adminReply||item.response||'';
+ modal(`Reply to ${name}`,`<div class="field"><label for="feedbackReply">Reply message *</label><textarea id="feedbackReply" rows="8" placeholder="Write your response to this user">${esc(existingReply)}</textarea><div class="sv-msg" id="feedbackReplyStatus"></div></div>`,
+ ()=>saveFeedbackReply(id));
+}
+async function saveFeedbackReply(id){
+ const reply=val('feedbackReply');
+ const status=document.getElementById('feedbackReplyStatus');
+ const saveButton=document.querySelector('#modalRoot .modal-foot .btn-primary');
+ if(!reply){if(status)status.textContent='Reply message is required.';return}
+ if(saveButton){saveButton.disabled=true;saveButton.textContent='Sending…'}
+ if(status)status.textContent='Saving reply…';
+ try{
+  await window.guideUFirestore.saveFeedbackReply(id,reply);
+  closeModal();
+  toast('Reply saved and marked as resolved.');
+ }catch(error){
+  if(status)status.textContent=`Reply failed [${error?.code||'unknown'}]: ${error?.message||String(error)}`;
+  reportFirestoreFailure('Sending feedback reply',error);
+ }finally{
+  if(saveButton&&saveButton.isConnected){saveButton.disabled=false;saveButton.textContent='Save changes'}
+ }
+}
+async function setFeedbackStatus(id,status){
+ const item=(window.appUserFeedback||[]).find(entry=>entry.id===id);
+ if(!item)return;
+ if(!['New','In Review','Resolved'].includes(status))return;
+ try{
+  await window.guideUFirestore.updateFeedbackStatus(id,status);
+  toast(`Feedback marked as ${status}.`);
+ }catch(error){reportFirestoreFailure('Updating feedback status',error)}
+}
+function deleteFeedback(id){
+ const item=(window.appUserFeedback||[]).find(entry=>entry.id===id);
+ if(!item)return;
+ confirmBox('Delete feedback?',`Delete this user submission? This cannot be undone.`,'Delete feedback',async()=>{
+  try{
+   await window.guideUFirestore.deleteFeedback(id);
+   closeModal();
+   toast('Feedback deleted.');
+  }catch(error){reportFirestoreFailure('Deleting feedback',error)}
+ });
+}
+function deleteAllFeedback(){
+ const feedback=window.appUserFeedback||[];
+ if(feedbackDeleteRunning)return;
+ if(!window.guideUDataReady.feedback){toast('Feedback is still loading. Try again in a moment.');return}
+ if(!feedback.length){toast('There is no feedback to delete.');return}
+ confirmBox(
+  'Delete all feedback?',
+  `Permanently delete all <b>${feedback.length}</b> feedback submissions, including items hidden by the current filters? This cannot be undone.`,
+  'Delete all',
+  async()=>{
+   if(feedbackDeleteRunning)return;
+   feedbackDeleteRunning=true;
+   const confirmButton=document.querySelector('#modalRoot .modal-foot .btn-primary');
+   if(confirmButton){confirmButton.disabled=true;confirmButton.textContent='Deleting…'}
+   try{
+    const result=await window.guideUFirestore.deleteAllFeedback();
+    closeModal();
+    toast(`Deleted ${result.deletedCount} feedback submission${result.deletedCount===1?'':'s'}.`);
+   }catch(error){
+    reportFirestoreFailure('Deleting all feedback',error);
+   }finally{
+    feedbackDeleteRunning=false;
+    if(confirmButton&&confirmButton.isConnected){confirmButton.disabled=false;confirmButton.textContent='Delete all'}
+   }
+  }
+ );
+}
+
+function renderUsers(){
+ let query=userSearchQuery.trim().toLowerCase();
+ let users=firebaseAuthUsers.filter(user=>!query||`${user.displayName} ${user.email} ${user.uid}`.toLowerCase().includes(query));
+ let rows=users.map(user=>{
+  let name=user.displayName||'Unnamed user',initials=name.split(/\s+/).map(part=>part[0]).slice(0,2).join('');
+  let busy=firebaseAuthUsersActionUid===user.uid;
+  return `<tr>
+  <td><div class="user-row"><div class="mini-avatar">${esc(initials)}</div><b>${esc(name)}</b></div></td>
+  <td>${esc(user.email||'—')}</td>
+  <td>${esc(fmtFirebaseDate(user.creationTime))}</td>
+  <td>${esc(user.lastSignInTime?fmtFirebaseDate(user.lastSignInTime,true):'Never')}</td>
+  <td>${esc(privacyAcceptanceStatus(user.uid))}</td>
+  <td><div style="display:flex;gap:6px;flex-wrap:wrap">
+   <button class="sv-ib" title="Edit user" aria-label="Edit ${esc(name)}" onclick="userModal('${esc(user.uid)}')" ${busy?'disabled':''}>${IC.edit}</button>
+   <button class="sv-ib del" title="Delete user" aria-label="Delete ${esc(name)}" onclick="deleteFirebaseUser('${esc(user.uid)}')" ${busy?'disabled':''}>${IC.trash}</button>
+  </div></td>
+ </tr>`;
+ }).join('');
+ if(firebaseAuthUsersLoading)rows='<tr><td colspan="6" class="empty">Loading Firebase Authentication users…</td></tr>';
+ else if(firebaseAuthUsersError)rows=`<tr><td colspan="6" class="empty">${esc(firebaseAuthUsersError)}</td></tr>`;
+ else if(!rows)rows=`<tr><td colspan="6" class="empty">${query?'No Firebase users match your search.':'No Firebase Authentication users found.'}</td></tr>`;
+ document.getElementById('view').innerHTML=`<div class="sv">${svCrumb(false).replace('Services &amp; workflows','User Management')}
+  <h1>User Management</h1>
+  <p class="sv-sub">Manage Firebase Authentication accounts. The administrator account is excluded and protected.</p>
+  <div class="sv-toolbar">
+   <div class="sv-search">${IC.search}<input id="userSearch" type="search" placeholder="Search name or email" value="${esc(userSearchQuery)}" oninput="userSearchQuery=this.value;renderUsers()" aria-label="Search users"></div>
+   <button class="sv-btn red" onclick="userModal()" ${firebaseAuthUsersLoading?'disabled':''}>Add user</button>
+   <button class="sv-btn" style="margin-left:auto" onclick="refreshUserManagementData()" ${firebaseAuthUsersLoading||privacyAcknowledgmentsLoading?'disabled':''}>Refresh users</button>
+  </div>
+  ${privacyAcknowledgmentsError?`<div class="sv-note-card"><b>Privacy acceptance dates unavailable</b><p>${esc(privacyAcknowledgmentsError)} The website could not read <code>privacyAcknowledgments</code>. Confirm the signed-in admin has list access in Firestore rules.</p></div>`:''}
+  <div class="sv-card"><div class="sv-tw"><table id="usersTable" class="sv-table"><thead><tr><th>User</th><th>Email</th><th>Date created</th><th>Last signed in</th><th>Privacy accepted</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="sv-toolbar" style="justify-content:flex-end">
+   <button class="sv-btn" onclick="loadFirebaseAuthUsersPage(firebaseAuthUsersPageIndex-1)" ${firebaseAuthUsersLoading||firebaseAuthUsersPageIndex===0?'disabled':''}>Previous</button>
+   <span class="muted" style="font-size:12px;padding:0 6px">Page ${firebaseAuthUsersPageIndex+1}</span>
+   <button class="sv-btn" onclick="loadFirebaseAuthUsersPage(firebaseAuthUsersPageIndex+1)" ${firebaseAuthUsersLoading||!firebaseAuthUsersNextPageToken?'disabled':''}>Next</button>
+  </div>
+  <div class="sv-note-card"><b>Firebase Authentication accounts</b><p>Existing passwords are never displayed or stored by this page. New passwords are sent securely to Firebase and are not saved here.</p></div>
+ </div>`;
+}
+function privacyAcceptanceStatus(uid){
+ if(privacyAcknowledgmentsLoading&&!privacyAcknowledgmentsLoadedAt)return 'Loading…';
+ if(privacyAcknowledgmentsError)return 'Date unavailable';
+ const record=privacyAcknowledgments[uid];
+ if(!record)return 'Not accepted';
+ const formatted=fmtFirebaseDate(record.acceptedAt,true);
+ return formatted==='—'?'Date unavailable':formatted;
+}
+async function refreshPrivacyAcknowledgments(force=false){
+ if(privacyAcknowledgmentsLoading||(!force&&Date.now()-privacyAcknowledgmentsLoadedAt<30000))return;
+ privacyAcknowledgmentsLoading=true;privacyAcknowledgmentsError='';
+ if(currentPage==='users')renderUsers();
+ try{
+  privacyAcknowledgments=await window.guideUFirestore.getPrivacyAcknowledgments();
+  privacyAcknowledgmentsLoadedAt=Date.now();
+ }catch(error){
+  privacyAcknowledgmentsError=`${error?.code||'unknown'}: ${error?.message||String(error)}`;
+  console.error('Failed to read privacy acknowledgment records.',{code:error?.code||'unknown',message:error?.message||String(error)});
+ }finally{
+  privacyAcknowledgmentsLoading=false;
+  if(currentPage==='users')renderUsers();
+ }
+}
+function refreshUserManagementData(){
+ return Promise.all([refreshFirebaseAuthUsers(true),refreshPrivacyAcknowledgments(true)]);
+}
+async function refreshFirebaseAuthUsers(force=false,pageIndex=firebaseAuthUsersPageIndex){
+ if(firebaseAuthUsersLoading||(!force&&Date.now()-firebaseAuthUsersLoadedAt<30000))return;
+ firebaseAuthUsersLoading=true;firebaseAuthUsersError='';renderUsers();
+ try{
+  const pageToken=firebaseAuthUsersPageTokens[pageIndex]||undefined;
+  const result=await window.guideUAuthUsers.list(pageToken);
+  firebaseAuthUsers=result.users.filter(user=>user?.uid!==FIREBASE_ADMIN_UID&&user?.email?.toLowerCase()!=='admin@guideu.local');
+  firebaseAuthUsersPageIndex=pageIndex;
+  firebaseAuthUsersNextPageToken=result.nextPageToken;
+  if(firebaseAuthUsersNextPageToken)firebaseAuthUsersPageTokens[pageIndex+1]=firebaseAuthUsersNextPageToken;
+  else firebaseAuthUsersPageTokens.length=pageIndex+1;
+  firebaseAuthUsersLoadedAt=Date.now();
+ }catch(error){
+  firebaseAuthUsersError=`Unable to load Firebase Authentication users [${error?.code||'unknown'}]: ${error?.message||String(error)}`;
+  console.error('Failed to retrieve Firebase Authentication users.',{code:error?.code||'unknown',message:error?.message||String(error)});
+  toast(firebaseAuthUsersError,10000);
+ }finally{
+  firebaseAuthUsersLoading=false;
+  if(currentPage==='users')renderUsers();
+ }
+}
+function loadFirebaseAuthUsersPage(pageIndex){
+ if(pageIndex<0||pageIndex>=firebaseAuthUsersPageTokens.length)return;
+ return refreshFirebaseAuthUsers(true,pageIndex);
+}
+function userModal(uid){
+ const user=uid?firebaseAuthUsers.find(item=>item.uid===uid):null;
+ if(uid&&!user){toast('That Firebase account is not on the current page. Refresh the list and try again.');return}
+ const isNew=!user;
+ const body=`<div class="field"><label for="authUserName">DISPLAY NAME</label><input id="authUserName" maxlength="256" value="${esc(user?.displayName||'')}" autocomplete="off"></div>
+  <div class="field"><label for="authUserEmail">EMAIL ADDRESS *</label><input id="authUserEmail" type="email" maxlength="254" value="${esc(user?.email||'')}" autocomplete="off" required></div>
+  ${isNew?'<div class="field"><label for="authUserPassword">INITIAL PASSWORD *</label><input id="authUserPassword" type="password" minlength="6" autocomplete="new-password" required><div class="muted" style="font-size:11px">The user can sign in with this password and change it later. At least 6 characters; it is sent only to Firebase and never saved in this page.</div></div>':`<div class="field"><label for="authUserStatus">ACCOUNT STATUS</label><select id="authUserStatus"><option value="active" ${user.disabled?'':'selected'}>Active</option><option value="disabled" ${user.disabled?'selected':''}>Disabled</option></select></div>
+  <section style="border-top:1px solid var(--line);margin-top:20px;padding-top:16px">
+   <h3 style="font-size:13px;margin:0 0 4px">Password</h3>
+   <p class="muted" style="font-size:11px;line-height:1.5;margin:0 0 12px">Passwords are private and cannot be viewed. Set a new password here or email the user a reset link.</p>
+   <div class="field"><label for="managedUserNewPassword">NEW PASSWORD</label><input id="managedUserNewPassword" type="password" minlength="6" autocomplete="new-password"><div class="muted" style="font-size:11px">At least 6 characters. Leave blank to keep the current password.</div></div>
+   <div class="field"><label for="managedUserConfirmPassword">CONFIRM NEW PASSWORD</label><input id="managedUserConfirmPassword" type="password" minlength="6" autocomplete="new-password"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="sv-btn" type="button" onclick="saveFirebaseAuthUserPassword('${esc(user.uid)}')">Change password</button>
+    <button class="sv-btn" type="button" onclick="sendUserPasswordResetFromEdit('${esc(user.uid)}')">Email reset link</button>
+   </div>
+   <div id="managedUserPasswordStatus" role="status" aria-live="polite" style="color:#526174;font-size:12px;margin-top:8px"></div>
+  </section>`}
+  <div id="firebaseUserFormStatus" role="status" aria-live="polite" style="color:#526174;font-size:12px"></div>`;
+ modal(isNew?'Create Firebase user':'Edit Firebase user',body,()=>saveFirebaseAuthUser(uid));
+ const saveButton=document.querySelector('#modalRoot .modal-foot .btn-primary');
+ if(saveButton)saveButton.textContent=isNew?'Create account':'Save changes';
+}
+async function saveFirebaseAuthUser(uid){
+ const isNew=!uid,email=val('authUserEmail'),displayName=val('authUserName');
+ const status=document.getElementById('firebaseUserFormStatus');
+ const saveButton=document.querySelector('#modalRoot .modal-foot .btn-primary');
+ if(isNew&&!email){if(status)status.textContent='Email address is required.';return}
+ const payload={displayName};
+ if(isNew){
+  payload.email=email;
+  const passwordInput=document.getElementById('authUserPassword');
+  const password=passwordInput?.value||'';
+  if(passwordInput)passwordInput.value='';
+  if(password.length<6){if(status)status.textContent='Password must contain at least 6 characters.';return}
+  payload.password=password;
+ }else{
+  payload.uid=uid;
+  payload.disabled=document.getElementById('authUserStatus').value==='disabled';
+  if(email)payload.email=email;
+ }
+ if(saveButton){saveButton.disabled=true;saveButton.textContent=isNew?'Creating…':'Saving…'}
+ if(status)status.textContent=isNew?'Creating Firebase account…':'Updating Firebase account…';
+ try{
+  if(isNew)await window.guideUAuthUsers.create(payload);
+  else await window.guideUAuthUsers.update(payload);
+  closeModal();
+  toast(isNew?'Firebase account created.':'Firebase account updated.');
+  await refreshFirebaseAuthUsers(true);
+ }catch(error){
+  if(status)status.textContent=`Request failed [${error?.code||'unknown'}]: ${error?.message||String(error)}`;
+  console.error('Firebase account save failed.',{code:error?.code||'unknown',message:error?.message||String(error)});
+  if(saveButton&&saveButton.isConnected){saveButton.disabled=false;saveButton.textContent=isNew?'Create account':'Save changes'}
+ }
+}
+async function performFirebaseUserAction(uid,label,operation){
+ if(firebaseAuthUsersActionUid)return;
+ firebaseAuthUsersActionUid=uid;
+ renderUsers();
+ try{
+  await operation();
+  toast(`${label} completed.`);
+  await refreshFirebaseAuthUsers(true);
+ }catch(error){
+  console.error(`Firebase account ${label.toLowerCase()} failed.`,{code:error?.code||'unknown',message:error?.message||String(error)});
+  toast(`${label} failed [${error?.code||'unknown'}]: ${error?.message||String(error)}`,10000);
+ }finally{
+  firebaseAuthUsersActionUid='';
+  if(currentPage==='users')renderUsers();
+ }
+}
+async function sendUserPasswordResetFromEdit(uid){
+ const user=firebaseAuthUsers.find(item=>item.uid===uid);
+ if(!user?.email){toast('This Firebase account does not have an email address.');return}
+ if(!confirm(`Send a password reset email to ${user.email}?`))return;
+ const status=document.getElementById('managedUserPasswordStatus');
+ const resetButton=document.querySelector('#modalRoot button[onclick^="sendUserPasswordResetFromEdit"]');
+ if(resetButton){resetButton.disabled=true;resetButton.textContent='Sending…'}
+ if(status)status.textContent='Sending password reset email…';
+ try{
+  await window.guideUAuthUsers.passwordReset(user.email);
+  if(status)status.textContent=`Password reset email sent to ${user.email}.`;
+ }catch(error){
+  if(status)status.textContent=`Request failed [${error?.code||'unknown'}]: ${error?.message||String(error)}`;
+  console.error('Firebase password reset email failed.',{code:error?.code||'unknown',message:error?.message||String(error)});
+ }finally{
+  if(resetButton&&resetButton.isConnected){resetButton.disabled=false;resetButton.textContent='Email reset link'}
+ }
+}
+function deleteFirebaseUser(uid){
+ const user=firebaseAuthUsers.find(item=>item.uid===uid);
+ if(!user){toast('That Firebase account is not on the current page. Refresh the list and try again.');return}
+ if(uid===FIREBASE_ADMIN_UID||user.email?.toLowerCase()==='admin@guideu.local'){toast('The administrator account cannot be deleted.');return}
+ confirmBox('Delete Firebase account?',`<b>${esc(user.displayName||user.email||uid)}</b> will be permanently deleted from Firebase Authentication. This cannot be undone.`,'Delete account',()=>{
+  closeModal();
+  return performFirebaseUserAction(uid,'Account deletion',()=>window.guideUAuthUsers.delete(uid));
+ });
+}
+async function saveFirebaseAuthUserPassword(uid){
+ const passwordInput=document.getElementById('managedUserNewPassword');
+ const confirmInput=document.getElementById('managedUserConfirmPassword');
+ const password=passwordInput?.value||'';
+ const confirmPassword=confirmInput?.value||'';
+ const status=document.getElementById('managedUserPasswordStatus');
+ const saveButton=document.querySelector('#modalRoot button[onclick^="saveFirebaseAuthUserPassword"]');
+ if(uid===FIREBASE_ADMIN_UID){if(status)status.textContent='Use admin account settings to change the administrator password.';return}
+ if(password.length<6){if(status)status.textContent='Password must contain at least 6 characters.';return}
+ if(new TextEncoder().encode(password).byteLength>4096){if(status)status.textContent='Password must be no more than 4096 bytes.';return}
+ if(password!==confirmPassword){if(status)status.textContent='The passwords do not match.';return}
+ if(saveButton){saveButton.disabled=true;saveButton.textContent='Updating…'}
+ if(status)status.textContent='Updating Firebase password…';
+ try{
+  await window.guideUAuthUsers.setPassword(uid,password);
+  if(passwordInput)passwordInput.value='';
+  if(confirmInput)confirmInput.value='';
+  if(status)status.textContent='Password updated.';
+  toast('User password updated.');
+ }catch(error){
+  if(status)status.textContent=`Request failed [${error?.code||'unknown'}]: ${error?.message||String(error)}`;
+  console.error('Firebase user password update failed.',{code:error?.code||'unknown',message:error?.message||String(error)});
+ }finally{
+  if(saveButton&&saveButton.isConnected){saveButton.disabled=false;saveButton.textContent='Change password'}
+ }
+}
+function userName(id){return firebaseAuthUsers.find(u=>u.uid===id)?.displayName||firebaseAuthUsers.find(u=>u.uid===id)?.email||db.users.find(u=>u.id===id)?.name||'Deleted user'}
+function userLogs(id){activeUser=id;go('logs')}
+function summaryStatus(value){
+ let normalized=String(value||'').toLowerCase().replace(/[_-]+/g,' ');
+ if(normalized==='completed'||normalized==='complete')return status('Completed');
+ if(normalized==='in progress'||normalized==='inprogress')return status('In Progress');
+ if(normalized==='pending'||normalized==='started')return status('Pending');
+ if(normalized==='cancelled'||normalized==='canceled')return status('Cancelled');
+ return `<span class="pill">${esc(value||'Unknown')}</span>`;
+}
+function fmtSummaryDuration(seconds){
+ if(!Number.isFinite(seconds)||seconds<0)return '—';
+ let total=Math.floor(seconds),hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),remaining=total%60;
+ if(hours)return `${hours} hr ${minutes} min`;
+ if(minutes)return `${minutes} min ${remaining} sec`;
+ return `${remaining} sec`;
+}
+function renderLogs(){
+ let filter=activeUser||'';
+ let selectedStatus=document.getElementById('logStatus')?.value||'';
+ let rows=navigationSummaries.filter(summary=>
+  (!filter||summary.userId===filter)
+  &&(!selectedStatus||String(summary.status).toLowerCase().replace(/[_-]+/g,' ' )===selectedStatus)
+ ).map(summary=>{
+  let visits=summary.officesVisited.length
+   ?`<ol style="margin:0;padding-left:20px">${summary.officesVisited.map(visit=>`<li style="padding:2px 0"><b>${esc(visit.officeName||visit.officeId||'Office visit')}</b> · ${esc(fmtSummaryDuration(visit.durationSeconds))}${visit.arrivedAt?` <span class="muted">(${esc(fmtFirebaseDate(visit.arrivedAt,true))})</span>`:''}</li>`).join('')}</ol>`
+   :'<span class="muted">No office visits recorded</span>';
+  let recordedTravelTimes=summary.officesVisited
+   .map(visit=>visit.durationSeconds)
+   .filter(duration=>Number.isFinite(duration)&&duration>=0);
+  let totalTravelDuration=recordedTravelTimes.length
+   ?recordedTravelTimes.reduce((total,duration)=>total+Math.round(duration*1000),0)/1000
+   :null;
+  let authUser=firebaseAuthUsers.find(user=>user.uid===summary.userId);
+  let name=summary.userName||authUser?.displayName||authUser?.email||summary.userId||'Unknown user';
+  return `<tr data-status="${esc(String(summary.status).toLowerCase().replace(/[_-]+/g,' '))}">
+   <td class="muted">${esc(summary.id)}</td><td><b>${esc(name)}</b><div class="sv-desc">${esc(summary.userId||'')}</div></td>
+   <td>${esc(summary.serviceName||'—')}</td><td>${visits}</td>
+   <td>${esc(summary.startedAt?fmtFirebaseDate(summary.startedAt,true):'—')}</td>
+   <td>${esc(summary.completedAt?fmtFirebaseDate(summary.completedAt,true):'—')}</td>
+   <td>${esc(fmtSummaryDuration(totalTravelDuration))}</td><td>${summaryStatus(summary.status)}</td>
+   <td><button class="sv-ib del" type="button" title="Delete transaction" aria-label="Delete navigation transaction ${esc(summary.id)}" onclick="confirmDeleteNavigationSummary(${esc(JSON.stringify(summary.id))})" ${navigationLogsActionRunning?'disabled':''}>${IC.trash}</button></td>
+  </tr>`;
+ }).join('');
+ if(!window.guideUDataReady.navigationSummaries&&!navigationSummariesError)rows='<tr><td colspan="9" class="empty">Loading transaction summaries from Firebase…</td></tr>';
+ else if(navigationSummariesError)rows=`<tr><td colspan="9" class="empty">${esc(navigationSummariesError)} Check Firestore rules to ensure the admin can read navigationSummaries.</td></tr>`;
+ else if(!rows)rows=`<tr><td colspan="9" class="empty">${filter||selectedStatus?'No transaction summaries match these filters.':'No transaction summaries have been received yet. Once the GuideU app writes summaries to the navigationSummaries collection, they will appear here.'}</td></tr>`;
+ document.getElementById('view').innerHTML=`<div class="sv">${svCrumb(false).replace('Services &amp; workflows','Navigation Activity Logs')}
+  <h1>Navigation Activity Logs</h1>
+  <p class="sv-sub">Review Firebase transaction summaries, the offices users visited, and their travel time to each office.</p>
+  <div class="sv-toolbar">
+   <div class="sv-select">${IC.chev}<select id="logUser" onchange="activeUser=this.value;renderLogs()" aria-label="Filter logs by user"><option value="">All users</option>${[...new Map([...firebaseAuthUsers.map(u=>[u.uid,u.displayName||u.email||u.uid]),...navigationSummaries.filter(s=>s.userId).map(s=>{let user=firebaseAuthUsers.find(item=>item.uid===s.userId);return [s.userId,s.userName||user?.displayName||user?.email||s.userId]})]).entries()].map(([id,name])=>`<option value="${esc(id)}" ${filter===id?'selected':''}>${esc(name)}</option>`).join('')}</select></div>
+   <div class="sv-select">${IC.chev}<select id="logStatus" onchange="renderLogs()" aria-label="Filter logs by status"><option value="">All statuses</option><option value="completed"${selectedStatus==='completed'?' selected':''}>Completed</option><option value="in progress"${selectedStatus==='in progress'?' selected':''}>In Progress</option><option value="pending"${selectedStatus==='pending'?' selected':''}>Pending</option><option value="cancelled"${selectedStatus==='cancelled'?' selected':''}>Cancelled</option></select></div>
+   <button class="sv-btn red" style="margin-left:auto" type="button" onclick="confirmClearAllNavigationSummaries()" ${navigationLogsActionRunning||navigationSummaries.length===0?'disabled':''}>Clear all logs (${navigationSummaries.length})</button>
+  </div>
+  <div class="sv-card"><div class="sv-tw"><table id="logsTable" class="sv-table"><thead><tr><th>Transaction ID</th><th>User</th><th>Service</th><th>Offices visited · travel time</th><th>Started</th><th>Completed</th><th>Total travel time</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="sv-note-card"><b>Firebase data format</b><p>Write one document per transaction to <code>navigationSummaries</code>. Include <code>userId</code>, optional <code>userName</code>, <code>serviceName</code>, <code>startedAt</code>, optional <code>completedAt</code>, <code>durationSeconds</code>, <code>status</code>, and an <code>officesVisited</code> array with <code>officeId</code>, <code>officeName</code>, <code>arrivedAt</code>, and <code>durationSeconds</code>. Use Firestore timestamps for date fields and ensure Firestore rules allow the admin to read this collection.</p></div>
+ </div>`;
+}
+function confirmDeleteNavigationSummary(id){
+ if(navigationLogsActionRunning)return;
+ const summary=navigationSummaries.find(item=>item.id===id);
+ if(!summary)return toast('This navigation log is no longer available. Refresh the list and try again.');
+ confirmBox(
+  'Delete this navigation log?',
+  `Permanently delete the transaction for <b>${esc(summary.serviceName||'this service')}</b> (ID <code>${esc(id)}</code>) from Firestore? This cannot be undone.`,
+  'Delete log',
+  ()=>deleteNavigationSummary(id)
+ );
+}
+async function deleteNavigationSummary(id){
+ if(navigationLogsActionRunning)return;
+ navigationLogsActionRunning=true;
+ const confirmButton=document.querySelector('#modalRoot .modal-foot .btn-primary');
+ if(confirmButton){confirmButton.disabled=true;confirmButton.textContent='Deleting…'}
+ try{
+  await window.guideUFirestore.deleteNavigationSummary(id);
+  navigationSummaries=navigationSummaries.filter(item=>item.id!==id);
+  closeModal();
+  renderLogs();
+  toast('Navigation log deleted from Firestore.');
+ }catch(error){
+  reportFirestoreFailure('Deleting navigation log',error);
+ }finally{
+  navigationLogsActionRunning=false;
+  const button=document.querySelector('#modalRoot .modal-foot .btn-primary');
+  if(button){button.disabled=false;button.textContent='Delete log'}
+  if(currentPage==='logs'&&!document.getElementById('modalRoot').innerHTML)renderLogs();
+ }
+}
+function confirmClearAllNavigationSummaries(){
+ if(navigationLogsActionRunning)return;
+ if(navigationSummaries.length===0)return toast('There are no navigation logs to delete.');
+ window.modalSave=clearAllNavigationSummaries;
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop"><div class="modal" style="width:min(480px,100%)" role="dialog" aria-modal="true"><div class="modal-head"><h2>Clear all navigation logs?</h2></div><div class="modal-body"><p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:#4a4e58">This permanently deletes every navigation summary currently in Firestore, not just the filtered rows. ${navigationSummaries.length} record${navigationSummaries.length===1?'':'s'} are currently loaded. This cannot be undone.</p><div class="field"><label for="clearAllLogsConfirmation">Type CLEAR to confirm</label><input id="clearAllLogsConfirmation" type="text" autocomplete="off" oninput="updateClearAllNavigationConfirmation(this.value)"></div></div><div class="modal-foot"><button class="btn btn-light" onclick="closeModal()">Cancel</button><button id="clearAllLogsButton" class="btn btn-primary" onclick="modalSave()" disabled>Delete all logs</button></div></div></div>`;
+}
+function updateClearAllNavigationConfirmation(value){
+ const button=document.getElementById('clearAllLogsButton');
+ if(button)button.disabled=value!=='CLEAR'||navigationLogsActionRunning;
+}
+async function clearAllNavigationSummaries(){
+ if(navigationLogsActionRunning||val('clearAllLogsConfirmation')!=='CLEAR')return;
+ navigationLogsActionRunning=true;
+ const button=document.getElementById('clearAllLogsButton');
+ if(button){button.disabled=true;button.textContent='Deleting…'}
+ try{
+  const result=await window.guideUFirestore.deleteAllNavigationSummaries();
+  const deletedIds=new Set(result.deletedIds);
+  navigationSummaries=navigationSummaries.filter(item=>!deletedIds.has(item.id));
+  closeModal();
+  renderLogs();
+  toast(`Deleted ${deletedIds.size} navigation log${deletedIds.size===1?'':'s'} from Firestore.`);
+ }catch(error){
+  const deletedIds=new Set(error.deletedIds||[]);
+  if(deletedIds.size){
+   navigationSummaries=navigationSummaries.filter(item=>!deletedIds.has(item.id));
+   closeModal();
+   renderLogs();
+  }
+  reportFirestoreFailure('Clearing navigation logs',error);
+ }finally{
+  navigationLogsActionRunning=false;
+  const clearButton=document.getElementById('clearAllLogsButton');
+  if(clearButton){
+   clearButton.disabled=val('clearAllLogsConfirmation')!=='CLEAR';
+   clearButton.textContent='Delete all logs';
+  }
+  if(currentPage==='logs'&&!document.getElementById('modalRoot').innerHTML)renderLogs();
+ }
+}
+function openAccountSettings(){
+ modal('Change admin password',`<p class="muted" style="font-size:12px;line-height:1.5;margin:0 0 16px">Enter your current password to confirm your identity, then choose a new password. Your admin username remains <b>admin</b>.</p><div class="field"><label for="accountCurrentPassword">CURRENT PASSWORD</label><input id="accountCurrentPassword" type="password" autocomplete="current-password" placeholder="Enter current password" required></div><div class="field"><label for="accountNewPassword">NEW PASSWORD</label><input id="accountNewPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters" required></div><div class="field"><label for="accountConfirmPassword">CONFIRM NEW PASSWORD</label><input id="accountConfirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter the new password" required></div>`,saveAdminAccountSettings);
+}
+async function saveAdminAccountSettings(){
+ const currentPassword=document.getElementById('accountCurrentPassword').value,newPassword=document.getElementById('accountNewPassword').value,confirmPassword=document.getElementById('accountConfirmPassword').value;
+ if(!currentPassword)return toast('Enter your current password to confirm the account change.');
+ if(newPassword.length<6)return toast('New password must be at least 6 characters.');
+ if(newPassword!==confirmPassword)return toast('The new passwords do not match.');
+ const saveButton=document.querySelector('#modalRoot .modal-foot .btn-primary');
+ if(saveButton){saveButton.disabled=true;saveButton.textContent='Saving…'}
+ try{
+  if(typeof window.guideUAccount?.confirmCredentials!=='function')throw new Error('Firebase account security is not ready. Refresh the page and try again.');
+  await window.guideUAccount.confirmCredentials(currentPassword,newPassword);
+  closeModal();
+  toast('Admin password updated.');
+ }catch(error){
+  console.error('Failed to update admin account settings.',{code:error?.code||'unknown',message:error?.message||String(error)});
+  toast(`Password update failed [${error?.code||'unknown'}]: ${error?.message||String(error)}`,8000);
+ }finally{
+  if(saveButton&&saveButton.isConnected){saveButton.disabled=false;saveButton.textContent='Save changes'}
+ }
+}
+function filterLogs(){let v=val('logStatus');document.querySelectorAll('#logsTable tbody tr[data-status]').forEach(r=>r.style.display=!v||r.dataset.status===v?'':'none')}
+function modal(title,body,onSave){window.modalSave=onSave;window.pendingPhoto=undefined;document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop"><div class="modal"><div class="modal-head"><h2>${title}</h2><button class="btn btn-light btn-sm" onclick="closeModal()">✕</button></div><div class="modal-body">${body}</div><div class="modal-foot"><button class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="modalSave()">Save changes</button></div></div></div>`}
+function closeModal(){document.getElementById('modalRoot').innerHTML='';if(window.pendingPhotoUrl)URL.revokeObjectURL(window.pendingPhotoUrl);window.pendingPhotoUrl=null;window.pendingPhoto=undefined;window.pendingAppImageFile=undefined}
+function val(id){return document.getElementById(id)?.value?.trim()||''}
+</script>
+<script type="module">
+import {
+  EmailAuthProvider,
+  auth,
+  onAuthStateChanged,
+  reauthenticateWithCredential,
+  signInWithEmailAndPassword,
+  signOut,
+  updatePassword
+} from "./firebase-config.js";
+import {
+  deleteOffice as deleteFirestoreOffice,
+  deleteService as deleteFirestoreService,
+  deleteNavigationSummary as deleteFirestoreNavigationSummary,
+  deleteAllNavigationSummaries as deleteAllFirestoreNavigationSummaries,
+  deleteAboutSection as deleteFirestoreAboutSection,
+  deleteAppContentImage as deleteFirestoreAppContentImage,
+  deleteDeveloper as deleteFirestoreDeveloper,
+  deleteProfileSection as deleteFirestoreProfileSection,
+  deleteFeedback as deleteFirestoreFeedback,
+  deleteAllFeedback as deleteAllFirestoreFeedback,
+  saveFeedbackReply as saveFirestoreFeedbackReply,
+  createFirebaseAuthUser,
+  deleteFirebaseAuthUser,
+  countFirebaseAuthUsers,
+  listFirebaseAuthUsers,
+  loadPrivacyNotice as loadFirestorePrivacyNotice,
+  savePrivacyNoticeDraft as saveFirestorePrivacyNoticeDraft,
+  publishPrivacyNotice as publishFirestorePrivacyNotice,
+  getPrivacyAcknowledgments as getFirestorePrivacyAcknowledgments,
+  sendFirebaseAuthPasswordReset,
+  setFirebaseAuthUserPassword,
+  saveOffice as saveFirestoreOffice,
+  saveService as saveFirestoreService,
+  saveAppGeneral as saveFirestoreAppGeneral,
+  saveAppMap as saveFirestoreAppMap,
+  saveAboutSection as saveFirestoreAboutSection,
+  saveDeveloper as saveFirestoreDeveloper,
+  saveProfileSection as saveFirestoreProfileSection,
+  uploadAppContentImage as uploadFirestoreAppContentImage,
+  updateFeedbackStatus as updateFirestoreFeedbackStatus,
+  updateFirebaseAuthUser,
+  startAdminDataListeners,
+  stopAdminDataListeners
+} from "./guideu-data.js?v=202612022235";
+
+const ADMIN_EMAIL = "admin@guideu.local";
+const ADMIN_UID = "oYJ7iSsUBnOQ22YoPGFzEzohQWg2";
+
+window.guideUAuthUid = null;
+window.guideUFirestore = {
+  deleteOffice: deleteFirestoreOffice,
+  deleteService: deleteFirestoreService,
+  deleteAboutSection: deleteFirestoreAboutSection,
+  deleteAppContentImage: deleteFirestoreAppContentImage,
+  deleteDeveloper: deleteFirestoreDeveloper,
+  deleteProfileSection: deleteFirestoreProfileSection,
+  deleteFeedback: deleteFirestoreFeedback,
+  deleteAllFeedback: deleteAllFirestoreFeedback,
+  saveFeedbackReply: saveFirestoreFeedbackReply,
+  deleteNavigationSummary: deleteFirestoreNavigationSummary,
+  deleteAllNavigationSummaries: deleteAllFirestoreNavigationSummaries,
+  saveOffice: saveFirestoreOffice,
+  saveService: saveFirestoreService,
+  saveAppGeneral: saveFirestoreAppGeneral,
+  saveAppMap: saveFirestoreAppMap,
+  loadPrivacyNotice: loadFirestorePrivacyNotice,
+  savePrivacyNoticeDraft: saveFirestorePrivacyNoticeDraft,
+  publishPrivacyNotice: publishFirestorePrivacyNotice,
+  getPrivacyAcknowledgments: getFirestorePrivacyAcknowledgments,
+  saveAboutSection: saveFirestoreAboutSection,
+  saveDeveloper: saveFirestoreDeveloper,
+  saveProfileSection: saveFirestoreProfileSection,
+  uploadAppContentImage: uploadFirestoreAppContentImage,
+  updateFeedbackStatus: updateFirestoreFeedbackStatus,
+  startAdminDataListeners,
+  stopAdminDataListeners
+};
+window.guideUAuthUsers = {
+  create: createFirebaseAuthUser,
+  count: countFirebaseAuthUsers,
+  delete: deleteFirebaseAuthUser,
+  list: listFirebaseAuthUsers,
+  passwordReset: sendFirebaseAuthPasswordReset,
+  setPassword: setFirebaseAuthUserPassword,
+  update: updateFirebaseAuthUser
+};
+window.guideUAdminAuthenticated = false;
+window.guideUAccount = {
+  async confirmCredentials(currentPassword, newPassword) {
+    const user = auth.currentUser;
+    if (!user || user.uid !== ADMIN_UID) {
+      const error = new Error("Only the authorized GuideU administrator can update account credentials.");
+      error.code = "guideu/admin-required";
+      throw error;
+    }
+
+    const credential = EmailAuthProvider.credential(ADMIN_EMAIL, currentPassword);
+    await reauthenticateWithCredential(user, credential);
+    if (newPassword) await updatePassword(user, newPassword);
+  }
+};
+
+function showLogin() {
+  window.guideUAdminAuthenticated = false;
+  document.getElementById("authLoading").classList.add("hidden");
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("loginForm").reset();
+  restoreRemembered();
+}
+
+function displayAuthError(error) {
+  const invalidCredentials = [
+    "auth/invalid-credential",
+    "auth/wrong-password",
+    "auth/user-not-found",
+    "auth/invalid-email"
+  ];
+
+  if (invalidCredentials.includes(error.code)) {
+    toast("Invalid username or password.");
+    return;
+  }
+
+  console.error("Firebase Authentication error.", {
+    code: error.code,
+    message: error.message
+  });
+  toast(error.message || "Unable to authenticate. Please try again.");
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const username = document.getElementById("loginEmail").value.trim();
+
+  if (username.toLowerCase() !== "admin") {
+    document.getElementById("loginPassword").value = "";
+    toast("Invalid username or password.");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      ADMIN_EMAIL,
+      document.getElementById("loginPassword").value
+    );
+
+    try {
+      if (document.getElementById("rememberMe").checked) {
+        localStorage.setItem("guideu_admin_username", username);
+      } else {
+        localStorage.removeItem("guideu_admin_username");
+      }
+    } catch (error) {
+      console.error("Unable to save the remembered username.", error);
+    }
+  } catch (error) {
+    displayAuthError(error);
+  } finally {
+    document.getElementById("loginPassword").value = "";
+  }
+});
+
+window.guideUSignOut = async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Firebase sign-out failed.", {
+      code: error.code,
+      message: error.message
+    });
+    toast(error.message || "Unable to sign out. Please try again.");
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    stopAdminDataListeners();
+    showLogin();
+    return;
+  }
+
+  if (user.uid !== ADMIN_UID) {
+    window.guideUAuthUid = user.uid;
+    stopAdminDataListeners();
+    showLogin();
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Unable to sign out an unauthorized account.", {
+        code: error.code,
+        message: error.message
+      });
+    }
+    toast("This account is not authorized to access the admin dashboard.");
+    return;
+  }
+
+  window.guideUAuthUid = user.uid;
+  window.guideUAdminAuthenticated = true;
+  try {
+    startAdminDataListeners();
+    showApp();
+  } catch (error) {
+    window.guideUAdminAuthenticated = false;
+    stopAdminDataListeners();
+    console.error("Could not start Firestore data listeners.", {
+      code: error.code,
+      message: error.message
+    });
+    toast(error.message || "Unable to load GuideU data.");
+  }
+}, error => {
+  stopAdminDataListeners();
+  showLogin();
+  console.error("Firebase authentication state check failed.", {
+    code: error.code,
+    message: error.message
+  });
+  toast(error.message || "Unable to verify your sign-in. Please refresh the page.");
+});
+</script>
+
+</body></html>

@@ -1,0 +1,240 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isGuideUAdmin() {
+      return request.auth != null
+        && request.auth.uid == "oYJ7iSsUBnOQ22YoPGFzEzohQWg2";
+    }
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function activePrivacyNoticeVersion() {
+      let activeNotice = /databases/$(database)/documents/appSettings/privacyNotice;
+      return exists(activeNotice)
+        && get(activeNotice).data.version is string
+        ? get(activeNotice).data.version
+        : "guideu-privacy-notice-draft-v1";
+    }
+
+    function validNavigationSummaryCreate() {
+      let data = request.resource.data;
+
+      return data.keys().hasAll([
+          "schemaVersion",
+          "userId",
+          "serviceId",
+          "serviceName",
+          "status",
+          "startedAt",
+          "completedAt",
+          "durationSeconds",
+          "officesVisited",
+          "createdAt",
+          "updatedAt"
+        ])
+        && data.keys().hasOnly([
+          "schemaVersion",
+          "userId",
+          "userName",
+          "serviceId",
+          "serviceName",
+          "status",
+          "startedAt",
+          "completedAt",
+          "durationSeconds",
+          "officesVisited",
+          "createdAt",
+          "updatedAt"
+        ])
+        && data.schemaVersion == 1
+        && data.userId == request.auth.uid
+        && data.serviceId is string
+        && data.serviceId.size() > 0
+        && data.serviceName is string
+        && data.serviceName.size() > 0
+        && data.status == "In Progress"
+        && data.startedAt is timestamp
+        && data.completedAt == null
+        && data.durationSeconds == null
+        && data.officesVisited is list
+        && data.officesVisited.size() == 0
+        && data.createdAt == request.time
+        && data.updatedAt == request.time
+        && (!("userName" in data)
+          || (data.userName is string && data.userName.size() > 0));
+    }
+
+    function validNavigationSummaryUpdate() {
+      let data = request.resource.data;
+      let changed = data.diff(resource.data).affectedKeys();
+
+      return changed.hasOnly([
+          "officesVisited",
+          "status",
+          "completedAt",
+          "durationSeconds",
+          "cancelledAt",
+          "updatedAt"
+        ])
+        && data.updatedAt == request.time
+        && data.officesVisited is list
+        && (
+          (
+            resource.data.status == "In Progress"
+            && data.status == "In Progress"
+            && data.completedAt == null
+            && data.durationSeconds == null
+            && !("cancelledAt" in data)
+          )
+          ||
+          (
+            resource.data.status == "In Progress"
+            && data.status == "Completed"
+            && data.completedAt is timestamp
+            && data.durationSeconds is int
+            && data.durationSeconds >= 0
+            && !("cancelledAt" in data)
+          )
+          ||
+          (
+            resource.data.status == "In Progress"
+            && data.status == "Cancelled"
+            && data.cancelledAt is timestamp
+            && data.completedAt == null
+            && data.durationSeconds == null
+          )
+        );
+    }
+
+    match /services/{serviceId} {
+      allow read: if isGuideUAdmin()
+        || (isAuthenticated()
+          && resource.data.status == "Published");
+
+      allow create, update: if isGuideUAdmin()
+        && request.resource.data.id == serviceId
+        && request.resource.data.status in ["Published", "Draft"];
+
+      allow delete: if isGuideUAdmin();
+    }
+
+    match /offices/{officeId} {
+      allow read: if isAuthenticated();
+
+      allow create, update: if isGuideUAdmin()
+        && request.resource.data.id == officeId;
+
+      allow delete: if isGuideUAdmin();
+    }
+
+    match /navigationSummaries/{summaryId} {
+      allow get: if isGuideUAdmin()
+        || (isAuthenticated()
+          && (
+            !exists(
+              /databases/$(database)/documents/navigationSummaries/$(summaryId)
+            )
+            || resource.data.userId == request.auth.uid
+          ));
+
+      allow list: if isGuideUAdmin()
+        || (isAuthenticated()
+          && resource.data.userId == request.auth.uid);
+
+      allow create: if isAuthenticated()
+        && validNavigationSummaryCreate();
+
+      allow update: if isAuthenticated()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && validNavigationSummaryUpdate();
+
+      allow delete: if isGuideUAdmin();
+    }
+
+    match /appSettings/{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isGuideUAdmin();
+    }
+
+    match /appSettings/privacyNotice {
+      allow get: if true;
+      allow write: if isGuideUAdmin();
+    }
+
+    match /adminSettings/privacyNoticeDraft {
+      allow read, write: if isGuideUAdmin();
+    }
+
+    match /privacyAcknowledgments/{acknowledgmentId} {
+      allow get: if isGuideUAdmin()
+        || (isAuthenticated()
+          && acknowledgmentId
+            == request.auth.uid + "__" + activePrivacyNoticeVersion());
+
+      allow list: if isGuideUAdmin();
+
+      allow create: if isAuthenticated()
+        && acknowledgmentId
+          == request.auth.uid + "__" + activePrivacyNoticeVersion()
+        && request.resource.data.keys().hasAll([
+          "uid",
+          "accepted",
+          "acknowledgmentId",
+          "noticeVersion",
+          "acceptedAt",
+          "source"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "accepted",
+          "acknowledgmentId",
+          "noticeVersion",
+          "acceptedAt",
+          "source"
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.accepted == true
+        && request.resource.data.acknowledgmentId == acknowledgmentId
+        && request.resource.data.noticeVersion == activePrivacyNoticeVersion()
+        && request.resource.data.acceptedAt == request.time
+        && request.resource.data.source == "android_app";
+
+      allow update, delete: if false;
+    }
+
+    match /developers/{developerId} {
+      allow read: if isAuthenticated();
+      allow write: if isGuideUAdmin();
+    }
+
+    match /feedback/{feedbackId} {
+      allow get: if isGuideUAdmin()
+        || (isAuthenticated() && resource.data.userId == request.auth.uid);
+
+      allow list: if isGuideUAdmin()
+        || (isAuthenticated() && resource.data.userId == request.auth.uid);
+
+      allow create: if isAuthenticated()
+        && (
+          ("message" in request.resource.data)
+          || ("feedback" in request.resource.data)
+          || ("content" in request.resource.data)
+        )
+        && (
+          !("userId" in request.resource.data)
+          || request.resource.data.userId == request.auth.uid
+        );
+
+      allow update, delete: if isGuideUAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

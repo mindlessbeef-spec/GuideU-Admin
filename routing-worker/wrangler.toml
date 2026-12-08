@@ -1,0 +1,21 @@
+name = "guideu-routing"
+main = "src/index.js"
+compatibility_date = "2026-11-15"
+workers_dev = true
+preview_urls = false
+
+[vars]
+FIREBASE_PROJECT_ID = "guideu-43064"
+ORS_DIRECTIONS_URL = "https://api.heigit.org/openrouteservice/v2/directions/foot-walking"
+MAX_ROUTE_DISTANCE_METERS = "50000"
+
+[[ratelimits]]
+name = "ROUTE_RATE_LIMITER"
+namespace_id = "731024"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+[observability]
+enabled = false

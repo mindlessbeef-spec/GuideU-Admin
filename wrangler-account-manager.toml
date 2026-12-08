@@ -1,0 +1,17 @@
+name = "guideu-account-manager"
+main = "cloudflare-account-manager-worker.js"
+compatibility_date = "2026-11-13"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ADMIN_UID = "oYJ7iSsUBnOQ22YoPGFzEzohQWg2"
+FIREBASE_API_KEY = "AIzaSyC0uqDykzjYLiLvrFIni4ykgNuxtKs1ABM"
+FIREBASE_PROJECT_ID = "guideu-43064"
+ALLOWED_ORIGINS = "https://mindlessbeef-spec.github.io"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
