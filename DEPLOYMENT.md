@@ -7,9 +7,8 @@ browser files. It runs on pushes to `main` and can also be started manually.
 In the repository settings, set **Pages → Build and deployment → Source** to
 **GitHub Actions**.
 
-The workflow maps `index (4).html` to the required `index.html` Pages entry
-point. It does not publish Worker source, Firebase rules, or local Wrangler
-state.
+The workflow publishes `index.html` as the Pages entry point. It does not
+publish Worker source, Firebase rules, or local Wrangler state.
 
 ## Production service configuration
 

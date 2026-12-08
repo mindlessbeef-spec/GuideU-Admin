@@ -245,9 +245,11 @@ document.getElementById('logout').onclick=()=>{if(window.guideUSignOut)window.gu
 document.querySelectorAll('.nav button[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function head(title,desc,action=''){return `<div class="page-head"><div><div class="eyebrow">GuideU administration</div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
 function stat(label,value,icon,note){return `<div class="dashboard-stat"><div class="dashboard-stat-top"><span>${label}</span><span class="dashboard-stat-icon">${icon}</span></div><strong>${value}</strong><small>${note}</small></div>`}
-function render(){document.getElementById('crumb').textContent=({dashboard:'Dashboard',services:'Service Management',offices:'Office Management',appsettings:'App Settings',feedback:'User Feedback & Concerns',users:'User Management',logs:'Navigation Activity Logs'})[currentPage];document.querySelectorAll('.nav button[data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page===currentPage));({dashboard:renderDashboard,services:renderServices,offices:renderOffices,appsettings:renderAppSettings,feedback:renderFeedback,users:renderUsers,logs:renderLogs})[currentPage]();if(currentPage==='users'){refreshFirebaseAuthUsers();refreshPrivacyAcknowledgments()}if(currentPage==='dashboard')refreshDashboardFirebaseUserCount()}
+function render(){document.getElementById('crumb').textContent=({dashboard:'Dashboard',services:'Service Management',offices:'Office Management',appsettings:'App Settings',feedback:'User Feedback & Concerns',users:'User Management',logs:'Navigation Activity Logs'})[currentPage];document.querySelectorAll('.nav button[data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page===currentPage));({dashboard:renderDashboard,services:renderServices,offices:renderOffices,appsettings:renderAppSettings,feedback:renderFeedback,users:renderUsers,logs:renderLogs})[currentPage]();if(currentPage==='users'){refreshFirebaseAuthUsers();refreshPrivacyAcknowledgments()}if(currentPage==='dashboard'){refreshDashboardFirebaseUserCount();refreshFirebaseAuthUsers()}}
 function renderDashboard(){
- let completed=db.logs.filter(x=>x.status==='Completed').length;
+ let completed=navigationSummaries.filter(summary=>{
+  return String(summary.status||'').toLowerCase().replace(/[_-]+/g,' ')==='completed';
+ }).length;
  let serviceCount=window.guideUDataReady.services?db.services.length:'Loading…';
  let officeCount=window.guideUDataReady.offices?db.offices.length:'Loading…';
  let userCount=dashboardFirebaseUserCountLoading?'Loading…':dashboardFirebaseUserCountError?'Unavailable':dashboardFirebaseUserCount??'Loading…';
@@ -256,16 +258,28 @@ function renderDashboard(){
   let stepLabel=`${stepCount} step${stepCount===1?'':'s'}`,officeLabel=`${officeCount} office${officeCount===1?'':'s'}`;
   return `<div class="dashboard-item"><div class="dashboard-service-info"><div class="dashboard-item-title">${esc(s.name)}</div><div class="dashboard-item-detail">${stepLabel} · ${officeLabel}</div></div><time class="dashboard-service-date">${esc(fmtDate(s.updated))}</time></div>`;
  }).join('');
- let activity=db.logs.slice(-4).reverse().map(l=>`<div class="dashboard-item"><div><div class="dashboard-item-title">${esc(l.service)}</div><div class="dashboard-item-detail">${esc(userName(l.userId))} · ${esc(l.office)}</div></div>${status(l.status)}</div>`).join('');
+ let activity=[...navigationSummaries]
+  .sort((a,b)=>String(b.startedAt||'').localeCompare(String(a.startedAt||'')))
+  .slice(0,4)
+  .map(summary=>{
+   let authUser=firebaseAuthUsers.find(user=>user.uid===summary.userId);
+   let name=summary.userName||authUser?.displayName||authUser?.email||summary.userId||'Unknown user';
+   let visitedOffice=summary.officesVisited[0]?.officeName||'No office visited';
+   return `<div class="dashboard-item"><div><div class="dashboard-item-title">${esc(summary.serviceName||'Navigation activity')}</div><div class="dashboard-item-detail">${esc(name)} · ${esc(visitedOffice)}</div></div>${summaryStatus(summary.status)}</div>`;
+  }).join('');
+ let activityContent;
+ if(!window.guideUDataReady.navigationSummaries&&!navigationSummariesError)activityContent='<div class="empty">Loading navigation activity from Firestore…</div>';
+ else if(navigationSummariesError)activityContent=`<div class="empty">${esc(navigationSummariesError)}</div>`;
+ else activityContent=activity||'<div class="empty">No navigation activity recorded.</div>';
  document.getElementById('view').innerHTML=`<div class="sv">${svCrumb(false).replace('Services &amp; workflows','Dashboard')}
   <h1>Dashboard</h1>
   <p class="sv-sub">Overview of GuideU services, campus offices, registered users, and navigation activity.</p>
-  <div class="dashboard-stats">${stat('Academic Services',serviceCount,'▤','Configured service templates')}${stat('Campus Offices',officeCount,'⌖','Registered destinations')}${stat('User Accounts',userCount,'♙','Firebase Authentication accounts')}${stat('Completed Steps',completed,'✓','Recorded completed arrivals')}</div>
+  <div class="dashboard-stats">${stat('Academic Services',serviceCount,'▤','Configured service templates')}${stat('Campus Offices',officeCount,'⌖','Registered destinations')}${stat('User Accounts',userCount,'♙','Firebase Authentication accounts')}${stat('Completed Navigations',completed,'✓','Recorded completed transactions')}</div>
   <div class="dashboard-grid">
    <section class="sv-card dashboard-card"><div class="dashboard-card-head"><h2>Recently Added Services</h2><button class="link-btn" onclick="go('services')">View all →</button></div><div class="dashboard-card-body">${services||`<div class="empty">${window.guideUDataReady.services?'No services yet.':'Loading services from Firestore…'}</div>`}</div></section>
-   <section class="sv-card dashboard-card"><div class="dashboard-card-head"><h2>Recent Navigation Activity</h2><button class="link-btn" onclick="go('logs')">View logs →</button></div><div class="dashboard-card-body">${activity||'<div class="empty">No activity recorded.</div>'}</div></section>
+   <section class="sv-card dashboard-card"><div class="dashboard-card-head"><h2>Recent Navigation Activity</h2><button class="link-btn" onclick="go('logs')">View logs →</button></div><div class="dashboard-card-body">${activityContent}</div></section>
   </div>
-  <div class="sv-note-card"><b>System configuration</b><p>Services, offices, and authentication accounts are managed through Firebase. Navigation activity and supplemental user profile data remain stored in this browser.</p></div>
+  <div class="sv-note-card"><b>System configuration</b><p>Services, offices, authentication accounts, and navigation activity are managed through Firebase.</p></div>
  </div>`;
 }
 async function refreshDashboardFirebaseUserCount(){
@@ -1137,7 +1151,7 @@ function refreshUserManagementData(){
 }
 async function refreshFirebaseAuthUsers(force=false,pageIndex=firebaseAuthUsersPageIndex){
  if(firebaseAuthUsersLoading||(!force&&Date.now()-firebaseAuthUsersLoadedAt<30000))return;
- firebaseAuthUsersLoading=true;firebaseAuthUsersError='';renderUsers();
+ firebaseAuthUsersLoading=true;firebaseAuthUsersError='';if(currentPage==='users')renderUsers();
  try{
   const pageToken=firebaseAuthUsersPageTokens[pageIndex]||undefined;
   const result=await window.guideUAuthUsers.list(pageToken);
@@ -1154,6 +1168,7 @@ async function refreshFirebaseAuthUsers(force=false,pageIndex=firebaseAuthUsersP
  }finally{
   firebaseAuthUsersLoading=false;
   if(currentPage==='users')renderUsers();
+  else if(currentPage==='dashboard')renderDashboard();
  }
 }
 function loadFirebaseAuthUsersPage(pageIndex){
